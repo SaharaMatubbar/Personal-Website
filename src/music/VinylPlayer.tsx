@@ -19,7 +19,7 @@ export function VinylPlayer() {
   };
   return (
     <aside
-      className={`vinyl-corner ${m.genre} ${m.playing ? "is-playing" : ""}`}
+      className={`vinyl-corner ${m.genre}`}
       aria-label="Sahara's Vinyl Club"
       data-testid="persistent-player"
       data-track={m.track.id}
@@ -50,18 +50,6 @@ export function VinylPlayer() {
           {genres.find((g) => g.id === m.genre)?.label}
         </span>
       </button>
-      <div className="vinyl-caption">
-        <b>{m.track.title}</b>
-        <span>{m.track.artists.join(" · ")}</span>
-        <small>
-          {m.playing
-            ? "playing · double-click for next"
-            : "click to play · double-click for next"}
-        </small>
-      </div>
-      <div className="vinyl-provider" aria-hidden={!m.playing}>
-        <div id="youtube-engine" />
-      </div>
     </aside>
   );
 }

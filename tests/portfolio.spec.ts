@@ -90,7 +90,7 @@ test("all pages fit phone, tablet, and small laptop widths", async ({
       await expect(page.locator(".cloud-nav")).toBeVisible();
     }
 });
-test("music and companion persist across internal navigation", async ({
+test("vinyl selection and companion persist across internal navigation", async ({
   page,
 }) => {
   await page.goto("http://127.0.0.1:4173/index.html?musicTest=1");
