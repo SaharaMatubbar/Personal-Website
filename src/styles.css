@@ -15,6 +15,7 @@
   --sans: "Outfit", Arial, sans-serif;
   --hand: "Caveat", cursive;
 }
+
 * {
   box-sizing: border-box;
 }
@@ -1098,6 +1099,111 @@ a {
   }
   .stream-reveal {
     stroke-dashoffset: 0 !important;
+  }
+}
+
+/* Botanical gramophone control */
+.vinyl-corner {
+  width: 166px;
+  bottom: 12px;
+  right: 12px;
+}
+.vinyl-object {
+  width: 166px;
+  height: 166px;
+  overflow: visible;
+  background: transparent;
+  box-shadow: none;
+  clip-path: none;
+  border-radius: 0;
+}
+.vinyl-object:hover {
+  transform: translateY(-3px);
+}
+.gramophone-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 7px 7px #4b33252a);
+}
+.gramophone-disc {
+  position: absolute;
+  z-index: 2;
+  left: 43px;
+  top: 82px;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle,
+    #3a3130 0 2px,
+    #51433f 2.8px 3.8px
+  );
+  transform: rotateX(57deg) rotateZ(-5deg);
+  box-shadow: 0 2px 3px #2c201e55;
+}
+.gramophone-disc .vinyl-grooves {
+  inset: 5px;
+}
+.gramophone-disc .vinyl-label {
+  inset: 25px;
+  border-width: 2px;
+}
+.gramophone-disc .vinyl-label i {
+  width: 4px;
+  height: 4px;
+}
+.gramophone-disc .label-sprig {
+  scale: 0.65;
+}
+.vinyl-object:active .gramophone-disc {
+  animation: gramophone-spin 0.65s linear infinite;
+}
+@keyframes gramophone-spin {
+  to {
+    transform: rotateX(57deg) rotateZ(355deg);
+  }
+}
+.vinyl-genres {
+  z-index: 6;
+}
+.vinyl-genres button:nth-child(1) {
+  transform: translate(-50%, -26px) translateX(-106px) rotate(-13deg);
+}
+.vinyl-genres button:nth-child(2) {
+  transform: translate(-50%, -62px) translateX(-62px) rotate(-6deg);
+}
+.vinyl-genres button:nth-child(3) {
+  transform: translate(-50%, -78px) translateX(-8px);
+}
+@media (max-width: 700px) {
+  .vinyl-corner {
+    width: 112px;
+    right: 3px;
+  }
+  .vinyl-object {
+    width: 112px;
+    height: 112px;
+  }
+  .gramophone-disc {
+    left: 29px;
+    top: 55px;
+    width: 49px;
+    height: 49px;
+  }
+  .gramophone-disc .vinyl-label {
+    inset: 17px;
+  }
+  .vinyl-genres button:nth-child(1) {
+    transform: translate(-50%, -19px) translateX(-80px) rotate(-13deg);
+  }
+  .vinyl-genres button:nth-child(2) {
+    transform: translate(-50%, -48px) translateX(-45px) rotate(-6deg);
+  }
+  .vinyl-genres button:nth-child(3) {
+    transform: translate(-50%, -60px) translateX(0);
   }
 }
 
@@ -3037,5 +3143,40 @@ main {
   .river-footer .farewell {
     font-size: 1.5rem;
     line-height: 1.2;
+  }
+}
+
+/* Header balance */
+.site-header h1 {
+  font-size: clamp(2.7rem, 4.8vw, 4.65rem);
+  margin-top: 0;
+}
+.cloud-nav {
+  gap: clamp(8px, 2.5vw, 34px);
+}
+.cloud {
+  width: clamp(125px, 14vw, 180px);
+  height: 76px;
+}
+.cloud span {
+  font-size: 1rem;
+}
+.site-header {
+  padding-top: 38px;
+  min-height: 270px;
+}
+@media (max-width: 600px) {
+  .site-header h1 {
+    font-size: clamp(2.4rem, 12vw, 3.35rem);
+  }
+  .cloud {
+    width: clamp(82px, 23vw, 108px);
+    height: 62px;
+  }
+  .cloud span {
+    font-size: 0.82rem;
+  }
+  .cloud-nav {
+    gap: 0;
   }
 }

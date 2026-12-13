@@ -43,14 +43,17 @@ export function VinylPlayer() {
         disabled={!m.ready}
         aria-label={`${m.playing ? "Pause" : "Play"} ${m.track.title}. Double click for next song.`}
       >
-        <span className="vinyl-grooves" />
-        <span className="vinyl-shine" />
-        <span className="vinyl-label">
-          <i />
-          <span className="label-sprig" />
-        </span>
-        <span className="vinyl-needle">
-          <i />
+        <img
+          className="gramophone-art"
+          src="assets/illustrations/botanical-gramophone.png"
+          alt=""
+        />
+        <span className="gramophone-disc">
+          <span className="vinyl-grooves" />
+          <span className="vinyl-label">
+            <i />
+            <span className="label-sprig" />
+          </span>
         </span>
       </button>
     </aside>

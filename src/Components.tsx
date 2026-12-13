@@ -55,7 +55,6 @@ export function Header({ active }: { active: string }) {
       <BotanicalCorner />
       <BotanicalCorner side="right" />
       <Butterflies />
-      <p className="eyebrow">COMPUTER SCIENCE · CREATIVE TECHNOLOGY</p>
       <h1>Sahara Matubbar</h1>
       <svg className="name-line" viewBox="0 0 220 18" aria-hidden="true">
         <path d="M3 11c45-9 88 6 133-1 28-5 50-3 80 2" />
@@ -115,9 +114,9 @@ export function Footer() {
         </div>
         <nav aria-label="Footer navigation">
           {links.map(([l, u]) => (
-          <Link key={l} href={u}>
-            {l}
-          </Link>
+            <Link key={l} href={u}>
+              {l}
+            </Link>
           ))}
         </nav>
       </div>
