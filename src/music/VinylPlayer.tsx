@@ -8,24 +8,27 @@ const genres: { id: Genre; label: string }[] = [
 ];
 export function VinylPlayer() {
   const m = useMusic(),
-    clickTimer = useRef<number>(0);
+    timer = useRef(0);
   const click = () => {
-    clearTimeout(clickTimer.current);
-    clickTimer.current = window.setTimeout(m.toggle, 220);
-  };
-  const doubleClick = () => {
-    clearTimeout(clickTimer.current);
-    m.next();
-  };
+      clearTimeout(timer.current);
+      timer.current = window.setTimeout(m.toggle, 220);
+    },
+    doubleClick = () => {
+      clearTimeout(timer.current);
+      m.next();
+    };
   return (
     <aside
-      className={`vinyl-corner ${m.genre}`}
-      aria-label="Sahara's Vinyl Club"
+      className={`simple-vinyl ${m.genre} ${m.playing ? "playing" : ""}`}
       data-testid="persistent-player"
       data-track={m.track.id}
       data-progress={m.progress.toFixed(2)}
+      aria-label="Sahara's Vinyl Club"
     >
-      <div className="vinyl-genres" aria-label="Choose music genre">
+      <div className="simple-video" aria-hidden={!m.playing}>
+        <div id="youtube-engine" />
+      </div>
+      <div className="simple-genres" aria-label="Choose genre">
         {genres.map((g) => (
           <button
             key={g.id}
@@ -37,23 +40,18 @@ export function VinylPlayer() {
         ))}
       </div>
       <button
-        className="vinyl-object"
+        className="simple-record"
         onClick={click}
         onDoubleClick={doubleClick}
         disabled={!m.ready}
-        aria-label={`${m.playing ? "Pause" : "Play"} ${m.track.title}. Double click for next song.`}
+        aria-label={`${m.playing ? "Pause" : "Play"} ${m.track.title}. Double click for the next song.`}
       >
-        <img
-          className="gramophone-art"
-          src="assets/illustrations/botanical-gramophone.png"
-          alt=""
-        />
-        <span className="gramophone-disc">
-          <span className="vinyl-grooves" />
-          <span className="vinyl-label">
-            <i />
-            <span className="label-sprig" />
-          </span>
+        <span className="simple-grooves" />
+        <span className="simple-label">
+          <i />
+        </span>
+        <span className="simple-tonearm">
+          <i />
         </span>
       </button>
     </aside>
