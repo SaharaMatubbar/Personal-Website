@@ -95,8 +95,7 @@ test("music and companion persist across internal navigation", async ({
 }) => {
   await page.goto("http://127.0.0.1:4173/index.html?musicTest=1");
   const player = page.getByTestId("persistent-player");
-  await player.locator(".vinyl-tab").click();
-  await player.getByLabel("Play", { exact: true }).click();
+  await player.locator(".vinyl-object").click();
   await page.waitForTimeout(500);
   const before = Number(await player.getAttribute("data-progress"));
   await page.evaluate(() => {
@@ -108,7 +107,10 @@ test("music and companion persist across internal navigation", async ({
     ).__same = "yes";
   });
   for (const name of ["Projects", "Jobs", "About", "Home"]) {
-    await page.locator(".cloud-nav").getByRole("link", { name }).click({force:true});
+    await page
+      .locator(".cloud-nav")
+      .getByRole("link", { name })
+      .click({ force: true });
     await expect(player).toHaveAttribute("data-track", "bts-spring-day");
     expect(
       await page.evaluate(
