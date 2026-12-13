@@ -47,7 +47,10 @@ export function VinylPlayer() {
         <span className="vinyl-shine" />
         <span className="vinyl-label">
           <i />
-          {genres.find((g) => g.id === m.genre)?.label}
+          <span className="label-sprig" />
+        </span>
+        <span className="vinyl-needle">
+          <i />
         </span>
       </button>
     </aside>

@@ -1107,6 +1107,7 @@ a {
   height: 100%;
   object-fit: contain;
   filter: drop-shadow(0 5px 4px #4d563524);
+  transform-origin: 52% 92%;
 }
 .friend-activity {
   position: absolute;
@@ -1179,6 +1180,165 @@ a {
   border-radius: 45%;
   background: #e8dceb;
   border: 1px solid #bbaabc;
+}
+.watercolour-friend.appeared.activity-book img {
+  animation: friend-read 2.8s ease-in-out infinite;
+}
+.watercolour-friend.appeared.activity-book .friend-activity {
+  animation: book-pages 1.4s ease-in-out infinite;
+}
+.watercolour-friend.appeared.activity-flower img {
+  animation: friend-hop 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+.watercolour-friend.appeared.activity-flower .friend-activity {
+  animation: flower-wave 2.2s ease-in-out infinite;
+}
+.watercolour-friend.appeared.activity-tea img {
+  animation: friend-sip 3.5s ease-in-out infinite;
+}
+.watercolour-friend.appeared.activity-tea .friend-activity {
+  animation: cup-lift 3.5s ease-in-out infinite;
+}
+.watercolour-friend.appeared.activity-record img {
+  animation: friend-dance 1.25s ease-in-out infinite;
+}
+.watercolour-friend.appeared.activity-record .friend-activity {
+  animation: tiny-record 2s linear infinite;
+}
+.watercolour-friend.appeared.activity-umbrella {
+  animation: umbrella-drift 3.4s ease-in-out infinite;
+}
+.watercolour-friend.appeared.activity-umbrella .friend-activity {
+  animation: umbrella-tilt 3.4s ease-in-out infinite;
+}
+.watercolour-friend.appeared.activity-pillow img {
+  animation: friend-doze 3.8s ease-in-out infinite;
+}
+.watercolour-friend.appeared.activity-pillow .friend-activity {
+  animation: pillow-breathe 3.8s ease-in-out infinite;
+}
+@keyframes friend-read {
+  0%,
+  100% {
+    transform: rotate(-1deg);
+  }
+  50% {
+    transform: rotate(2deg) translateY(1px);
+  }
+}
+@keyframes book-pages {
+  0%,
+  45%,
+  100% {
+    transform: rotate(5deg) scaleX(1);
+  }
+  50%,
+  70% {
+    transform: rotate(2deg) scaleX(0.88);
+  }
+}
+@keyframes friend-hop {
+  0%,
+  55%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  65% {
+    transform: translateY(-8px) rotate(-3deg);
+  }
+  78% {
+    transform: translateY(0) scaleY(0.95);
+  }
+}
+@keyframes flower-wave {
+  0%,
+  55%,
+  100% {
+    transform: rotate(7deg);
+  }
+  70% {
+    transform: translateY(-7px) rotate(-12deg);
+  }
+}
+@keyframes friend-sip {
+  0%,
+  35%,
+  75%,
+  100% {
+    transform: rotate(0);
+  }
+  48%,
+  62% {
+    transform: rotate(4deg);
+  }
+}
+@keyframes cup-lift {
+  0%,
+  35%,
+  75%,
+  100% {
+    transform: translate(0, 0) rotate(7deg);
+  }
+  48%,
+  62% {
+    transform: translate(-17px, -25px) rotate(-8deg);
+  }
+}
+@keyframes friend-dance {
+  0%,
+  100% {
+    transform: rotate(-4deg) translateY(0);
+  }
+  25% {
+    transform: rotate(4deg) translateY(-3px);
+  }
+  50% {
+    transform: rotate(-3deg) translateY(0);
+  }
+  75% {
+    transform: rotate(5deg) translateY(-4px);
+  }
+}
+@keyframes tiny-record {
+  to {
+    transform: rotate(367deg);
+  }
+}
+@keyframes umbrella-drift {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(7px);
+  }
+}
+@keyframes umbrella-tilt {
+  0%,
+  100% {
+    transform: rotate(7deg);
+  }
+  50% {
+    transform: rotate(-10deg) translateY(-5px);
+  }
+}
+@keyframes friend-doze {
+  0%,
+  100% {
+    transform: rotate(0) scaleY(1);
+  }
+  50% {
+    transform: rotate(2deg) scaleY(0.97) translateY(2px);
+  }
+}
+@keyframes pillow-breathe {
+  0%,
+  100% {
+    transform: scale(1) rotate(7deg);
+  }
+  50% {
+    transform: scale(1.08) rotate(4deg);
+  }
 }
 .friend-summon {
   position: fixed;
@@ -2052,12 +2212,32 @@ a {
   border: 0;
   border-radius: 50%;
   background:
-    radial-gradient(circle at 30% 28%, #fff1 0 8%, transparent 21%),
-    repeating-radial-gradient(circle, #201d1c 0 2.5px, #312a28 3.3px 4.2px);
+    radial-gradient(circle at 30% 28%, #fff2 0 8%, transparent 21%),
+    repeating-radial-gradient(circle, #352d2b 0 2.5px, #4b3e39 3.3px 4.2px);
   box-shadow:
     0 7px 15px #49342a2b,
-    0 0 0 5px #fbf5ec,
-    0 0 0 6px #d8c9b9aa;
+    0 0 0 6px #fbf5ec,
+    0 0 0 7px #d8c9b9aa;
+  clip-path: polygon(
+    50% 0,
+    64% 2%,
+    78% 8%,
+    90% 19%,
+    97% 35%,
+    100% 51%,
+    96% 68%,
+    88% 83%,
+    74% 93%,
+    56% 100%,
+    39% 98%,
+    22% 92%,
+    9% 80%,
+    2% 64%,
+    1% 47%,
+    5% 31%,
+    15% 16%,
+    31% 6%
+  );
   cursor: pointer;
   transition: transform 0.25s ease;
 }
@@ -2098,11 +2278,77 @@ a {
   display: grid;
   place-items: center;
   background:
-    radial-gradient(circle at 28% 22%, #ffffff55, transparent 35%), var(--label);
+    radial-gradient(circle at 28% 22%, #ffffff66, transparent 35%),
+    color-mix(in srgb, var(--label) 75%, #f2d6d0);
   border: 3px solid #f4e7d5;
   color: #fff;
   font-size: 0.58rem;
   letter-spacing: 0.04em;
+}
+.label-sprig {
+  position: absolute;
+  width: 20px;
+  height: 11px;
+  border-bottom: 1px solid #fff9;
+  rotate: -18deg;
+}
+.label-sprig:before,
+.label-sprig:after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 3px;
+  border-radius: 100% 0 100% 0;
+  background: #fff9;
+}
+.vinyl-needle {
+  position: absolute;
+  z-index: 4;
+  right: 5px;
+  top: 7px;
+  width: 5px;
+  height: 62px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #eee4d5, #9a8271 55%, #6c5549);
+  box-shadow: 1px 2px 3px #1f171744;
+  transform-origin: 50% 7px;
+  rotate: -28deg;
+  transition: rotate 0.35s ease;
+}
+.vinyl-needle:before {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #806a5b;
+  border: 2px solid #ead9c8;
+}
+.vinyl-needle i {
+  position: absolute;
+  left: -3px;
+  bottom: -5px;
+  width: 12px;
+  height: 9px;
+  border-radius: 2px 2px 5px 5px;
+  background: #58453d;
+  rotate: 12deg;
+}
+.vinyl-object:hover .vinyl-needle,
+.vinyl-object:active .vinyl-needle {
+  rotate: -10deg;
+}
+.label-sprig:before {
+  left: 3px;
+  top: 5px;
+  rotate: -28deg;
+}
+.label-sprig:after {
+  right: 3px;
+  top: 7px;
+  rotate: 28deg;
 }
 .vinyl-label i {
   position: absolute;
@@ -2171,15 +2417,13 @@ a {
     background 0.2s;
 }
 .vinyl-genres button:nth-child(1) {
-  transform: translate(-50%, -58px) rotate(-28deg) translateX(-48px)
-    rotate(28deg);
+  transform: translate(-50%, -43px) translateX(-92px) rotate(-10deg);
 }
 .vinyl-genres button:nth-child(2) {
-  transform: translate(-50%, -78px);
+  transform: translate(-50%, -76px) translateX(-48px) rotate(-4deg);
 }
 .vinyl-genres button:nth-child(3) {
-  transform: translate(-50%, -58px) rotate(28deg) translateX(48px)
-    rotate(-28deg);
+  transform: translate(-50%, -88px) translateX(0);
 }
 .vinyl-genres button.active {
   color: var(--label);
