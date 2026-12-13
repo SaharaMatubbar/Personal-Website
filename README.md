@@ -1,6 +1,8 @@
 # Sahara Matubbar — Watercolour Portfolio
 
-A static React, TypeScript, and Vite portfolio with an original SVG botanical system, accessible photo carousel, filtered experience timeline, project gallery, and a scroll/drag-synchronised painting journey on the homepage.
+A responsive React, TypeScript, and Vite portfolio with original SVG botanical artwork, an accessible photo carousel, a filterable experience timeline, an editorial project gallery, and an illustrated river footer.
+
+Live website: [web.cs.dal.ca/~matubbar](https://web.cs.dal.ca/~matubbar/)
 
 ## Development
 
@@ -20,4 +22,4 @@ The deployable static site is generated in `dist/`. Vite uses relative asset URL
 
 ## Artwork and fonts
 
-All botanical, waterfall, stream, brush, boat, cloud, and river artwork is original SVG/CSS created for this site. The personal photographs and social icons were supplied with the existing portfolio. Fraunces, Outfit, and Caveat are loaded from Google Fonts and distributed under their respective SIL Open Font Licenses.
+All botanical, cloud, and river artwork is original SVG/CSS created for this site. The personal photographs and social icons were supplied with the existing portfolio. Fraunces, Outfit, and Caveat are loaded from Google Fonts and distributed under their respective SIL Open Font Licenses.
