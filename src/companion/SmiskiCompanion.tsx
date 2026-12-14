@@ -146,7 +146,7 @@ export function SmiskiCompanion() {
         aria-label="Ask Smiski for another thought"
       >
         <span className="friend-thought" aria-live="polite">{thought}</span>
-        <img src="assets/illustrations/smiski-watercolour.png" alt="" />
+        <img src="assets/illustrations/smiski-watercolour-v2.png" alt="" />
       </button>
       {testing && (
         <div className="smiski-test-controls" aria-label="Smiski testing controls">
