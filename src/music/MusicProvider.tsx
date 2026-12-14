@@ -14,6 +14,7 @@ type Music = {
   track: Track;
   genre: Genre;
   playing: boolean;
+  playerVisible: boolean;
   ready: boolean;
   volume: number;
   progress: number;
@@ -27,6 +28,7 @@ type Music = {
   setGenre: (g: Genre) => void;
   select: (t: Track) => void;
   toggle: () => void;
+  closePlayer: () => void;
   next: () => void;
   previous: () => void;
   seek: (n: number) => void;
@@ -39,12 +41,6 @@ type Music = {
 };
 const tracks = catalogueData as Track[];
 const C = createContext<Music | null>(null);
-declare global {
-  interface Window {
-    YT: any;
-    onYouTubeIframeAPIReady?: () => void;
-  }
-}
 export function MusicProvider({ children }: { children: React.ReactNode }) {
   const saved = (() => {
     try {
@@ -58,6 +54,7 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
       () => tracks.find((t) => t.id === saved.track) || tracks[0],
     ),
     [playing, setPlaying] = useState(false),
+    [playerVisible, setPlayerVisible] = useState(false),
     [ready, setReady] = useState(false),
     [volume, setVolumeState] = useState(saved.volume ?? 70),
     [progress, setProgress] = useState<number>(saved.progress || 0),
@@ -70,54 +67,16 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
     [repeat, setRepeat] = useState<"off" | "track" | "collection">(
       saved.repeat || "off",
     );
-  const player = useRef<any>(null),
-    selected = useRef(track),
+  const selected = useRef(track),
     test = useRef(new URLSearchParams(location.search).has("musicTest"));
   useEffect(() => {
     selected.current = track;
   }, [track]);
-  useEffect(() => {
-    if (test.current) {
-      setReady(true);
-      return;
-    }
-    const init = () => {
-      if (player.current) return;
-      player.current = new window.YT.Player("youtube-engine", {
-        height: "270",
-        width: "480",
-        videoId: track.providerTrackId,
-        playerVars: { playsinline: 1, rel: 0 },
-        events: {
-          onReady: (e: any) => {
-            setReady(true);
-            e.target.setVolume(volume);
-            if (saved.progress) e.target.seekTo(saved.progress, true);
-          },
-          onStateChange: (e: any) => {
-            setPlaying(e.data === 1);
-            if (e.data === 0) nextRef.current();
-          },
-        },
-      });
-    };
-    if (window.YT?.Player) init();
-    else {
-      window.onYouTubeIframeAPIReady = init;
-      if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
-        const s = document.createElement("script");
-        s.src = "https://www.youtube.com/iframe_api";
-        document.head.appendChild(s);
-      }
-    }
-  }, []);
+  useEffect(() => setReady(true), []);
   useEffect(() => {
     const id = setInterval(() => {
       if (test.current) {
         if (playing) setProgress((p) => p + 0.25);
-      } else if (player.current?.getCurrentTime) {
-        setProgress(player.current.getCurrentTime() || 0);
-        setDuration(player.current.getDuration() || 0);
       }
     }, 250);
     return () => clearInterval(id);
@@ -157,11 +116,8 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
     setGenreState(t.genre);
     setProgress(0);
     setRecent((r) => [t.id, ...r.filter((x) => x !== t.id)].slice(0, 12));
-    if (test.current) {
-      setPlaying(true);
-      return;
-    }
-    player.current?.loadVideoById(t.providerTrackId);
+    setPlayerVisible(true);
+    setPlaying(true);
   };
   const next = () => {
     if (repeat === "track") {
@@ -182,20 +138,19 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
         : list[(i + 1) % list.length],
     );
   };
-  const nextRef = useRef(next);
-  nextRef.current = next;
   const previous = () => {
     const list = tracks.filter((t) => t.genre === track.genre),
       i = list.findIndex((t) => t.id === track.id);
     choose(list[(i - 1 + list.length) % list.length]);
   };
   const toggle = () => {
-    if (test.current) {
-      setPlaying((p) => !p);
-      return;
-    }
     if (!ready) return;
-    playing ? player.current.pauseVideo() : player.current.playVideo();
+    setPlayerVisible(true);
+    setPlaying(true);
+  };
+  const closePlayer = () => {
+    setPlaying(false);
+    setPlayerVisible(false);
   };
   const setGenre = (g: Genre) => {
     setGenreState(g);
@@ -203,17 +158,16 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
   };
   const seek = (n: number) => {
     setProgress(n);
-    player.current?.seekTo(n, true);
   };
   const setVolume = (n: number) => {
     setVolumeState(n);
-    player.current?.setVolume(n);
   };
   const value = {
     tracks,
     track,
     genre,
     playing,
+    playerVisible,
     ready,
     volume,
     progress,
@@ -227,6 +181,7 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
     setGenre,
     select: choose,
     toggle,
+    closePlayer,
     next,
     previous,
     seek,

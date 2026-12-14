@@ -90,21 +90,13 @@ test("all pages fit phone, tablet, and small laptop widths", async ({
       await expect(page.locator(".cloud-nav")).toBeVisible();
     }
 });
-test("vinyl selection and companion persist across internal navigation", async ({
+test("companion persists across internal navigation", async ({
   page,
 }) => {
-  await page.goto("http://127.0.0.1:4173/index.html?musicTest=1");
-  const player = page.getByTestId("persistent-player");
-  await player
-    .locator(".simple-record")
-    .evaluate((button: HTMLButtonElement) => button.click());
-  await expect(player).toHaveClass(/playing/);
-  await expect(player.locator(".simple-video")).toBeVisible();
-  const before = Number(await player.getAttribute("data-progress"));
+  await page.goto("http://127.0.0.1:4173/index.html");
+  const companion = page.getByTestId("persistent-companion");
+  await expect(companion).toBeAttached();
   await page.evaluate(() => {
-    (
-      document.querySelector('[data-testid="persistent-player"]') as any
-    ).__same = "yes";
     (
       document.querySelector('[data-testid="persistent-companion"]') as any
     ).__same = "yes";
@@ -114,14 +106,6 @@ test("vinyl selection and companion persist across internal navigation", async (
       .locator(".cloud-nav")
       .getByRole("link", { name })
       .click({ force: true });
-    await expect(player).toHaveAttribute("data-track", "bts-spring-day");
-    expect(
-      await page.evaluate(
-        () =>
-          (document.querySelector('[data-testid="persistent-player"]') as any)
-            .__same,
-      ),
-    ).toBe("yes");
     expect(
       await page.evaluate(
         () =>
@@ -133,8 +117,4 @@ test("vinyl selection and companion persist across internal navigation", async (
       ),
     ).toBe("yes");
   }
-  await page.waitForTimeout(400);
-  expect(Number(await player.getAttribute("data-progress"))).toBeGreaterThan(
-    before,
-  );
 });

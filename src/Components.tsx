@@ -97,13 +97,13 @@ export function Footer() {
         />
         <path
           className="water-line"
-          d="M0 183c226-62 410 47 621 7 231-44 366 46 568 1 178-39 267 4 411-22"
+          d="M0 238c226-50 410 38 621 6 231-36 366 38 568 1 178-32 267 3 411-18"
         />
         <g className="footer-plants">
-          <circle cx="85" cy="102" r="24" />
-          <circle cx="125" cy="119" r="19" />
-          <circle cx="1490" cy="103" r="31" />
-          <circle cx="1530" cy="115" r="19" />
+          <circle cx="28" cy="142" r="24" />
+          <circle cx="62" cy="158" r="18" />
+          <circle cx="1542" cy="143" r="29" />
+          <circle cx="1576" cy="158" r="18" />
         </g>
       </svg>
       <div className="footer-content">

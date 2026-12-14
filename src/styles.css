@@ -547,7 +547,7 @@ a {
   border: 0;
   background: transparent;
   padding: 0;
-  pointer-events: auto;
+  pointer-events: none;
   touch-action: none;
   cursor: grab;
   z-index: 5;
@@ -2282,6 +2282,192 @@ a {
   }
 }
 
+/* Spacious editorial rhythm: intentional breathing room without losing the
+   layered watercolour composition. */
+:root {
+  --page-breath: clamp(64px, 7vw, 104px);
+  --content-gap: clamp(24px, 3vw, 44px);
+}
+.site-header {
+  min-height: 310px;
+  padding-top: 46px;
+  padding-bottom: 16px;
+}
+.cloud-nav {
+  margin-top: 10px;
+}
+main {
+  padding-bottom: var(--page-breath);
+}
+.home-hero {
+  margin-top: 42px;
+  margin-bottom: var(--page-breath);
+  gap: 20px;
+}
+.home-hero .intro-card {
+  margin-left: -14px;
+  padding: 68px 54px 62px 70px;
+}
+.selected-work {
+  padding-top: 28px;
+}
+.selected-work .section-intro {
+  margin-bottom: 44px;
+}
+.selected-grid {
+  gap: 38px;
+}
+.selected-grid .project-card {
+  margin-top: 82px;
+}
+.editorial {
+  margin-top: 48px;
+  margin-bottom: 24px;
+  gap: clamp(64px, 7vw, 104px);
+}
+.page-aside h2 {
+  margin-top: 14px;
+  margin-bottom: 20px;
+}
+.page-aside > .botanical,
+.page-aside > .waterfall-art {
+  margin-top: 64px;
+}
+.filter-list {
+  margin-top: 30px;
+}
+.experience-card {
+  margin-bottom: 20px;
+}
+.experience-card summary {
+  padding: 24px 26px;
+}
+.experience-body {
+  padding: 6px 26px 24px;
+}
+.project-gallery {
+  gap: 30px;
+}
+.project-gallery .project-card {
+  padding: 34px;
+}
+.about-intro {
+  margin-top: 52px;
+  margin-bottom: 64px;
+}
+.profile-grid {
+  gap: 24px;
+}
+.profile-grid article {
+  min-height: 200px;
+  padding: 28px;
+}
+.awards {
+  margin-top: 88px;
+  margin-bottom: 88px;
+}
+.awards .section-intro {
+  margin-bottom: 38px;
+}
+.awards > div {
+  gap: 20px;
+}
+.values {
+  margin-bottom: 64px;
+  padding: 42px;
+}
+.values > div {
+  gap: 38px;
+  margin-top: 26px;
+}
+.connect {
+  margin-bottom: 24px;
+  padding-bottom: 36px;
+}
+.river-footer {
+  min-height: 320px;
+  padding-top: 68px;
+}
+
+@media (max-width: 780px) {
+  :root {
+    --page-breath: clamp(48px, 10vw, 72px);
+  }
+  .site-header {
+    padding-top: 34px;
+    padding-bottom: 12px;
+  }
+  .home-hero {
+    margin-top: 28px;
+    gap: 30px;
+  }
+  .home-hero .intro-card {
+    margin-left: 0;
+    padding: 40px 34px;
+  }
+  .editorial {
+    margin-top: 34px;
+    gap: 42px;
+  }
+  .project-gallery {
+    gap: 22px;
+  }
+  .about-intro {
+    margin-top: 34px;
+    margin-bottom: 48px;
+  }
+  .profile-grid {
+    gap: 18px;
+  }
+  .awards {
+    margin-top: 64px;
+    margin-bottom: 64px;
+  }
+  .values {
+    margin-bottom: 48px;
+    padding: 32px;
+  }
+}
+
+@media (max-width: 560px) {
+  .site-header {
+    padding-top: 28px;
+  }
+  .home-hero {
+    margin-top: 22px;
+    gap: 24px;
+  }
+  .home-hero .intro-card {
+    padding: 32px 26px;
+  }
+  .editorial {
+    margin-top: 26px;
+    gap: 34px;
+  }
+  .experience-card {
+    margin-bottom: 16px;
+  }
+  .experience-card summary,
+  .project-gallery .project-card {
+    padding: 22px;
+  }
+  .about-intro {
+    margin-top: 26px;
+    margin-bottom: 40px;
+  }
+  .profile-grid article {
+    padding: 22px;
+  }
+  .awards {
+    margin-top: 52px;
+    margin-bottom: 52px;
+  }
+  .values {
+    padding: 26px;
+    margin-bottom: 42px;
+  }
+}
+
 /* Restored simple vinyl with a visible provider box while playing. */
 .simple-vinyl {
   --record-label: #75609a;
@@ -2308,19 +2494,18 @@ a {
   border: 0;
   border-radius: 50%;
   cursor: pointer;
-  background: repeating-radial-gradient(
-    circle,
-    #2c2727 0 2.5px,
-    #433938 3.2px 4.2px
-  );
-  box-shadow:
-    0 8px 18px #49352d32,
-    0 0 0 5px #fbf5ec,
-    0 0 0 6px #d9c9ba;
+  background: transparent;
   transition: translate 0.25s;
 }
+.simple-disc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, #2c2727 0 2.5px, #433938 3.2px 4.2px);
+  box-shadow: 0 8px 18px #49352d32, 0 0 0 5px #fbf5ec, 0 0 0 6px #d9c9ba;
+}
 .simple-record:hover {
-  translate: 0 -3px;
+  translate: none;
 }
 .simple-record:focus-visible {
   outline: 3px solid var(--olive);
@@ -2366,6 +2551,7 @@ a {
   transform-origin: 50% 7px;
   rotate: -28deg;
   transition: rotate 0.45s;
+  pointer-events: none;
 }
 .simple-tonearm:before {
   content: "";
@@ -2387,21 +2573,75 @@ a {
   border-radius: 2px 2px 5px 5px;
   background: #55423b;
 }
-.simple-vinyl.playing .simple-record {
+.simple-vinyl.playing .simple-disc {
   animation: record-spin 3.3s linear infinite;
 }
 .simple-vinyl.playing .simple-tonearm {
   rotate: -9deg;
 }
-.simple-genres {
+.simple-genre-picker {
   position: absolute;
   z-index: 4;
-  top: 0;
-  left: 50%;
+  top: 2px;
+  right: 8px;
+}
+.simple-genre-toggle {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 27px;
+  padding: 4px 9px 4px 11px;
+  border: 1px solid color-mix(in srgb, var(--record-label) 25%, var(--border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--record-label) 7%, #fffaf4);
+  color: color-mix(in srgb, var(--record-label) 78%, #493c36);
+  box-shadow: 0 2px 7px #54352d12;
+  font: 600 0.61rem/1 var(--sans);
+  letter-spacing: 0.015em;
+  cursor: pointer;
+  transition: background 0.18s, border-color 0.18s, box-shadow 0.18s;
+}
+.simple-genre-toggle:hover,
+.simple-genre-toggle[aria-expanded="true"] {
+  border-color: color-mix(in srgb, var(--record-label) 48%, var(--border));
+  background: color-mix(in srgb, var(--record-label) 12%, #fffaf4);
+  box-shadow: 0 3px 9px #54352d1b;
+}
+.simple-genre-toggle:focus-visible {
+  outline: 2px solid var(--olive);
+  outline-offset: 2px;
+}
+.simple-genre-toggle i {
+  font-style: normal;
+  font-size: 0.72rem;
+  line-height: 0.7;
+  transition: transform 0.18s;
+}
+.simple-genre-toggle[aria-expanded="true"] i {
+  transform: rotate(180deg);
+}
+.simple-genres {
+  position: absolute;
+  top: 33px;
+  right: 0;
   display: flex;
   gap: 4px;
-  translate: -50% 0;
   white-space: nowrap;
+  padding: 5px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff9f1f5;
+  box-shadow: 0 6px 18px #54352d24;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px) scale(0.97);
+  transform-origin: top right;
+  transition: opacity 0.18s, transform 0.18s, visibility 0.18s;
+}
+.simple-genre-picker.open .simple-genres {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
 }
 .simple-genres button {
   border: 1px solid var(--border);
@@ -2421,7 +2661,7 @@ a {
   position: absolute;
   right: 146px;
   bottom: 0;
-  width: 320px;
+  width: 280px;
   padding: 7px;
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -2432,17 +2672,32 @@ a {
   translate: 12px 0;
   transition: 0.3s;
 }
-.simple-vinyl.playing .simple-video {
+.simple-vinyl.player-visible .simple-video {
   opacity: 1;
   visibility: visible;
   translate: 0;
 }
+.simple-video-close {
+  display: block;
+  margin: 0 0 6px auto;
+  padding: 2px 5px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: 600 0.58rem/1 var(--sans);
+  cursor: pointer;
+}
+.simple-video-close:hover,
+.simple-video-close:focus-visible {
+  color: var(--record-label);
+  text-decoration: underline;
+}
 .simple-video iframe,
 .simple-video #youtube-engine {
   display: block;
-  width: 100%;
-  aspect-ratio: 16/9;
-  min-height: 180px;
+  width: 280px;
+  height: 152px;
+  min-height: 152px;
   border: 0;
   border-radius: 9px;
   background: #201d1d;
@@ -2474,16 +2729,15 @@ a {
     position: fixed;
     right: 8px;
     bottom: 126px;
-    width: calc(100vw - 16px);
-    max-width: 360px;
+    width: 280px;
   }
   .simple-video iframe,
   .simple-video #youtube-engine {
-    min-height: 200px;
+    min-height: 152px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .simple-vinyl.playing .simple-record {
+  .simple-vinyl.playing .simple-disc {
     animation: none;
   }
   .simple-tonearm,
@@ -2933,26 +3187,127 @@ a {
   border-radius: 8px;
 }
 
-/* Watercolour corner friend. It is decorative and never captures input. */
+/* Smiski finds open space in the current viewport and reacts to visitors. */
 .watercolour-friend {
   position: fixed;
   z-index: 35;
   left: 14px;
-  bottom: 8px;
+  bottom: auto;
   width: 86px;
   height: 108px;
-  pointer-events: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  pointer-events: auto;
+  cursor: pointer;
   opacity: 0;
   translate: 0 115%;
   transform-origin: bottom center;
   filter: saturate(0.72);
   transition:
     opacity 0.8s ease,
-    translate 1.1s cubic-bezier(0.22, 0.8, 0.32, 1);
+    translate 1.1s cubic-bezier(0.22, 0.8, 0.32, 1),
+    left 0.9s cubic-bezier(0.22, 0.8, 0.32, 1),
+    top 0.9s cubic-bezier(0.22, 0.8, 0.32, 1);
 }
 .watercolour-friend.appeared {
-  opacity: 0.72;
+  opacity: 0.9;
   translate: 0 0;
+  pointer-events: auto;
+}
+.friend-thought {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 7px);
+  width: 140px;
+  max-width: 140px;
+  padding: 7px 10px;
+  border: 1px solid #cbd5a5;
+  border-radius: 13px 13px 13px 3px;
+  background: #fffdf5f2;
+  box-shadow: 0 4px 14px #45502d1c;
+  color: #596343;
+  font: 600 0.68rem/1.3 var(--sans);
+  text-align: left;
+  opacity: 0;
+  transform: translate(-50%, 5px);
+  transition: opacity 0.35s 0.55s, transform 0.35s 0.55s;
+}
+.watercolour-friend.thinking .friend-thought {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.watercolour-friend.thought-left .friend-thought {
+  right: auto;
+  left: 50%;
+  border-radius: 13px 13px 13px 3px;
+}
+.watercolour-friend:focus-visible {
+  outline: 2px dashed #87934e;
+  outline-offset: 5px;
+  border-radius: 45%;
+}
+.watercolour-friend img {
+  transition: transform 0.3s ease, filter 0.3s ease;
+  animation: smiski-breathe 4.5s ease-in-out infinite;
+}
+.watercolour-friend.curious img {
+  filter: drop-shadow(0 6px 6px #65713f38) saturate(1.05);
+  transform: rotate(-4deg) translateY(-3px) scale(1.04);
+}
+.watercolour-friend.gesture-1.thinking img {
+  animation: smiski-wiggle 0.7s ease-in-out 2;
+}
+.watercolour-friend.gesture-2.thinking img {
+  animation: smiski-hop 0.65s ease-out 2;
+}
+@keyframes smiski-breathe {
+  50% { transform: translateY(-2px) scale(1.015); }
+}
+@keyframes smiski-wiggle {
+  25% { transform: rotate(-4deg); }
+  75% { transform: rotate(4deg); }
+}
+@keyframes smiski-hop {
+  45% { transform: translateY(-8px) scale(1.02); }
+  70% { transform: translateY(1px) scale(0.99); }
+}
+.watercolour-friend.moving.moving img {
+  animation: smiski-scurry 0.38s ease-in-out infinite;
+}
+@keyframes smiski-scurry {
+  0%, 100% { transform: translateY(0) rotate(-2deg) scaleX(0.99); }
+  50% { transform: translateY(-6px) rotate(2deg) scaleX(1.02); }
+}
+.smiski-test-controls {
+  position: fixed;
+  z-index: 200;
+  left: 50%;
+  bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 7px;
+  border: 1px solid #cbd5a5;
+  border-radius: 999px;
+  background: #fffdf7f2;
+  box-shadow: 0 4px 14px #45502d20;
+  translate: -50% 0;
+  font: 600 0.62rem/1 var(--sans);
+  color: #596343;
+}
+.smiski-test-controls button {
+  padding: 4px 7px;
+  border: 1px solid #cbd5a5;
+  border-radius: 999px;
+  background: #f4f7e8;
+  color: #596343;
+  font: inherit;
+  cursor: pointer;
+}
+.smiski-test-controls button:hover,
+.smiski-test-controls button:focus-visible {
+  background: #e8efce;
 }
 .watercolour-friend svg {
   width: 100%;
@@ -3067,7 +3422,18 @@ a {
     width: 200px;
   }
   .watercolour-friend {
-    display: none;
+    display: block;
+  }
+  .friend-thought {
+    left: 50%;
+    bottom: calc(100% + 6px);
+    width: 120px;
+    max-width: 120px;
+    font-size: 0.6rem;
+  }
+  .watercolour-friend.thought-left .friend-thought {
+    right: auto;
+    left: 50%;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -3544,5 +3910,307 @@ main {
   }
   .cloud-nav {
     gap: 0;
+  }
+}
+
+/* Final spacing and footer polish. Kept last so the intended open rhythm wins
+   over the earlier compact experiments. */
+.site-header {
+  min-height: 310px;
+  padding-top: 46px;
+  padding-bottom: 16px;
+}
+.cloud-nav {
+  margin-top: 10px;
+}
+main {
+  padding-bottom: clamp(70px, 7vw, 108px);
+}
+.home-hero {
+  margin-top: 42px;
+  margin-bottom: clamp(76px, 8vw, 118px);
+  gap: 20px;
+}
+.home-hero .intro-card {
+  margin-left: -14px;
+  padding: 68px 54px 62px 70px;
+}
+.selected-work {
+  padding-top: 28px;
+}
+.selected-work .section-intro {
+  margin-bottom: 44px;
+}
+.selected-grid {
+  gap: 38px;
+}
+.selected-grid .project-card {
+  margin-top: 82px;
+}
+.editorial {
+  margin-top: 48px;
+  margin-bottom: 24px;
+  gap: clamp(64px, 7vw, 104px);
+}
+.page-aside > .botanical,
+.page-aside > .waterfall-art {
+  margin-top: 64px;
+}
+.experience-card {
+  margin-bottom: 20px;
+}
+.experience-card summary {
+  padding: 24px 26px;
+}
+.experience-body {
+  padding: 6px 26px 24px;
+}
+.project-gallery {
+  gap: 30px;
+}
+.project-gallery .project-card {
+  padding: 34px;
+}
+.about-intro {
+  margin-top: 52px;
+  margin-bottom: 64px;
+}
+.profile-grid {
+  gap: 24px;
+}
+.profile-grid article {
+  min-height: 200px;
+  padding: 28px;
+}
+.awards {
+  margin-top: 88px;
+  margin-bottom: 88px;
+}
+.awards .section-intro {
+  margin-bottom: 38px;
+}
+.values {
+  margin-bottom: 64px;
+  padding: 42px;
+}
+.values > div {
+  gap: 38px;
+  margin-top: 26px;
+}
+.connect {
+  margin-bottom: 24px;
+  padding-bottom: 36px;
+}
+.river-footer {
+  min-height: 360px;
+  padding-top: 82px;
+}
+.river-art {
+  height: calc(100% + 48px);
+}
+.footer-content,
+.footer-bottom {
+  width: min(1120px, calc(100% - 64px));
+}
+.footer-content {
+  position: relative;
+  z-index: 1;
+  top: 0;
+  align-items: center;
+  gap: 64px;
+  padding-inline: clamp(12px, 2vw, 28px);
+}
+.footer-content > div {
+  max-width: 520px;
+}
+.footer-content h2 {
+  font-size: 1.9rem;
+  margin-bottom: 10px;
+}
+.footer-content p {
+  max-width: 440px;
+  margin-bottom: 8px;
+  line-height: 1.55;
+}
+.footer-content nav {
+  gap: 12px 42px;
+}
+.footer-content nav a {
+  padding: 3px 0;
+  font-weight: 600;
+}
+.footer-bottom {
+  z-index: 1;
+  bottom: 26px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(61, 78, 67, 0.2);
+  align-items: center;
+}
+.farewell {
+  font-size: 1.8rem;
+}
+
+@media (max-width: 780px) {
+  .site-header {
+    min-height: 0;
+    padding: 34px 12px 12px;
+  }
+  main {
+    padding-bottom: clamp(52px, 10vw, 76px);
+  }
+  .home-hero {
+    margin-top: 28px;
+    margin-bottom: 72px;
+    gap: 30px;
+  }
+  .home-hero .intro-card {
+    margin-left: 0;
+    padding: 40px 34px;
+  }
+  .editorial {
+    margin-top: 34px;
+    gap: 42px;
+  }
+  .project-gallery {
+    gap: 22px;
+  }
+  .about-intro {
+    margin-top: 34px;
+    margin-bottom: 48px;
+  }
+  .awards {
+    margin-top: 64px;
+    margin-bottom: 64px;
+  }
+  .values {
+    padding: 32px;
+    margin-bottom: 48px;
+  }
+  .river-footer {
+    min-height: 420px;
+    padding-top: 72px;
+  }
+  .footer-content {
+    top: 0;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 36px;
+  }
+  .footer-content nav {
+    flex: 0 0 auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    padding-top: 28px;
+  }
+  .home-hero {
+    margin-top: 22px;
+    margin-bottom: 58px;
+    gap: 24px;
+  }
+  .home-hero .intro-card {
+    padding: 32px 26px;
+  }
+  .editorial {
+    margin-top: 26px;
+    gap: 34px;
+  }
+  .experience-card {
+    margin-bottom: 16px;
+  }
+  .experience-card summary,
+  .project-gallery .project-card {
+    padding: 22px;
+  }
+  .about-intro {
+    margin-top: 26px;
+    margin-bottom: 40px;
+  }
+  .profile-grid article {
+    min-height: 0;
+    padding: 22px;
+  }
+  .awards {
+    margin-top: 52px;
+    margin-bottom: 52px;
+  }
+  .values {
+    padding: 26px;
+    margin-bottom: 42px;
+  }
+  .river-footer {
+    min-height: 0;
+    padding: 164px 22px 28px;
+  }
+  .river-footer .footer-content {
+    top: 0;
+    display: block;
+  }
+  .river-footer .footer-content nav {
+    margin-top: 28px;
+    gap: 11px 30px;
+  }
+  .river-footer .footer-bottom {
+    margin-top: 30px;
+    padding-top: 18px;
+  }
+}
+
+/* Home composition and footer contrast refinements. */
+.home-hero {
+  width: min(1200px, calc(100% - 64px));
+  margin-top: 30px;
+  margin-bottom: 72px;
+  gap: 34px;
+}
+.home-hero .intro-card {
+  margin-left: 0;
+  padding: 58px 48px 54px;
+}
+.home-hero .intro-card:before {
+  inset: 12px -8px 8px 4px;
+}
+
+@media (max-width: 780px) {
+  .home-hero {
+    width: min(620px, calc(100% - 30px));
+    margin-top: 24px;
+    margin-bottom: 60px;
+    gap: 28px;
+  }
+  .home-hero .intro-card {
+    padding: 40px 34px;
+  }
+}
+
+@media (max-width: 600px) {
+  .home-hero {
+    width: calc(100% - 24px);
+    margin-top: 20px;
+    margin-bottom: 50px;
+    gap: 22px;
+  }
+  .home-hero .intro-card {
+    padding: 30px 24px;
+  }
+}
+
+/* Home starts sooner after its navigation than the longer editorial pages. */
+body:has(.home-hero) .site-header {
+  min-height: 280px;
+  padding-bottom: 4px;
+}
+body:has(.home-hero) .home-hero {
+  margin-top: 10px;
+}
+@media (max-width: 780px) {
+  body:has(.home-hero) .site-header {
+    min-height: 0;
+  }
+  body:has(.home-hero) .home-hero {
+    margin-top: 10px;
   }
 }
