@@ -11,6 +11,8 @@ import { BotanicalCorner } from "./Art";
 import { awards, experiences, projects } from "./data";
 import { useRouter } from "./router";
 import { VinylPlayer } from "./music/VinylPlayer";
+import cookingPhotos from "./cooking-gallery.json";
+import drawingMedia from "./drawing-gallery.json";
 function ProjectCard({ project }: { project: (typeof projects)[number] }) {
   return (
     <motion.article
@@ -240,6 +242,76 @@ function About() {
     </>
   );
 }
+function Hobbies() {
+  const hobbies: Array<{ symbol: string; title: string; text: string; note: string; href?: string; action?: string }> = [
+    { symbol: "✦", title: "Henna art", text: "Slow, detailed patterns and the joy of making something personal by hand.", note: "lines · florals · celebration" },
+    { symbol: "◉", title: "Photography", text: "Collecting warm light, waterfront walks, and the small details that make a day memorable.", note: "people · places · little moments" },
+    { symbol: "♨", title: "Cooking", text: "Trying recipes, learning as I go, and making plates worth remembering.", note: "from my kitchen", href: "cooking.html", action: "Click on this to see the photos" },
+    { symbol: "✎", title: "Drawing", text: "Sketches, paintings, and creative experiments collected through the years.", note: "from my sketchbook", href: "drawings.html", action: "Click on this to see the drawings" },
+  ];
+  return (
+    <div className="hobbies-page">
+      <section className="hobbies-intro">
+        <span className="eyebrow">OFF THE CLOCK</span>
+        <h2>Things that keep me <em>curious.</em></h2>
+        <p>Creativity is how I slow down, notice more, and stay connected to the people and places around me.</p>
+      </section>
+      <section className="hobby-grid" aria-label="Sahara’s hobbies">
+        {hobbies.map((hobby, index) => (
+          <article className={`hobby-card hobby-${index + 1}`} key={hobby.title}>
+            <span className="hobby-symbol" aria-hidden="true">{hobby.symbol}</span>
+            <span className="eyebrow">{String(index + 1).padStart(2, "0")}</span>
+            <h3>{hobby.title}</h3>
+            <p>{hobby.text}</p>
+            <small>{hobby.note}</small>
+            {hobby.href && hobby.action && <ButtonLink href={hobby.href}>{hobby.action}</ButtonLink>}
+          </article>
+        ))}
+      </section>
+      <aside className="hobby-note"><span aria-hidden="true">♡</span><p>Made with music playing and probably a cup of tea nearby.</p></aside>
+    </div>
+  );
+}
+function CookingGallery() {
+  return (
+    <div className="cooking-page">
+      <div className="cooking-back"><ButtonLink href="hobbies.html" secondary>Back to Hobbies</ButtonLink></div>
+      <section className="hobbies-intro">
+        <span className="eyebrow">FROM MY KITCHEN</span>
+        <h2>Cooking, one plate <em>at a time.</em></h2>
+        <p>A newest-first collection of things I’ve cooked, learned from, and enjoyed sharing.</p>
+      </section>
+      <div className="cooking-gallery" id="cooking-gallery">
+        {cookingPhotos.map((photo, index) => (
+          <figure key={photo.file}>
+            <img src={`assets/photos/cooking/${encodeURIComponent(photo.file)}`} alt={`Cooking photo ${index + 1}`} loading="lazy" decoding="async" />
+            <figcaption><time dateTime={photo.capturedAt}>{new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "long", day: "numeric" }).format(new Date(photo.capturedAt))}</time></figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  );
+}
+function DrawingGallery() {
+  return (
+    <div className="cooking-page drawing-page">
+      <div className="cooking-back"><ButtonLink href="hobbies.html" secondary>Back to Hobbies</ButtonLink></div>
+      <section className="hobbies-intro">
+        <span className="eyebrow">FROM MY SKETCHBOOK</span>
+        <h2>Drawn, painted, and <em>remembered.</em></h2>
+        <p>A newest-first collection from my Drawing Highlights.</p>
+      </section>
+      <div className="cooking-gallery drawing-gallery" aria-label="Drawing gallery">
+        {drawingMedia.map((item, index) => (
+          <figure key={`${item.account}-${item.file}`}>
+            <img src={`assets/photos/drawings/${item.account}/${encodeURIComponent(item.file)}`} alt={`Drawing ${index + 1}`} loading="lazy" decoding="async" />
+            <figcaption><time dateTime={item.capturedAt}>{new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "long", day: "numeric" }).format(new Date(item.capturedAt))}</time></figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  );
+}
 export default function App() {
   const { path } = useRouter(),
     page = path.split("/").pop() || "index.html";
@@ -254,6 +326,15 @@ export default function App() {
   } else if (page === "about.html") {
     active = "About";
     content = <About />;
+  } else if (page === "hobbies.html") {
+    active = "Hobbies";
+    content = <Hobbies />;
+  } else if (page === "cooking.html") {
+    active = "Hobbies";
+    content = <CookingGallery />;
+  } else if (page === "drawings.html") {
+    active = "Hobbies";
+    content = <DrawingGallery />;
   }
   return (
     <>

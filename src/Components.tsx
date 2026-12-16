@@ -19,6 +19,7 @@ const links = [
   ["Home", "index.html"],
   ["Jobs", "jobs.html"],
   ["Projects", "portfolio.html"],
+  ["Hobbies", "hobbies.html"],
   ["About", "about.html"],
 ];
 export function SocialLinks() {

@@ -4,6 +4,7 @@ const tracks = JSON.parse(
   await readFile(new URL("../src/music/catalogue.json", import.meta.url), "utf8"),
 );
 const entries = tracks
+  .filter(({ verified }) => verified === true)
   .map(
     ({ id, officialUrl }) =>
       `    ${JSON.stringify(id)} => ${JSON.stringify(officialUrl)},`,

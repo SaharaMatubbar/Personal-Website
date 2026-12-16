@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "node scripts/generate-php-catalogue.mjs && tsc -b && vite build",
+    "build": "node scripts/prepare-cooking-gallery.mjs && node scripts/prepare-drawing-gallery.mjs && node scripts/generate-php-catalogue.mjs && tsc -b && vite build",
     "preview": "vite preview --host 127.0.0.1",
     "validate:catalogue": "node scripts/validate-catalogue.mjs",
     "check:media-tools": "yt-dlp --version && ffmpeg -version"

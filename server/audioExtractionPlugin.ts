@@ -3,7 +3,7 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import type { Plugin } from "vite";
 import catalogue from "../src/music/catalogue.json" with { type: "json" };
 
-const allowed = new Map(catalogue.map((track) => [track.id, track.officialUrl]));
+const allowed = new Map(catalogue.filter((track) => track.verified).map((track) => [track.id, track.officialUrl]));
 
 async function readJson(request: IncomingMessage) {
   let body = "";

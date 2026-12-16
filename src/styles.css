@@ -4237,6 +4237,130 @@ body:has(.home-hero) .home-hero {
   }
 }
 
+/* Hobbies */
+.hobbies-page { width: min(1120px, calc(100% - 40px)); margin: 26px auto 0; }
+.hobbies-intro { max-width: 680px; margin: 0 auto 46px; text-align: center; }
+.hobbies-intro h2 { margin: 8px 0 18px; }
+.hobbies-intro p { max-width: 590px; margin: auto; color: var(--muted); font-size: 1.08rem; line-height: 1.75; }
+.hobby-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.hobby-card {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; min-height: 245px; padding: 38px 42px 34px; overflow: hidden;
+  border: 1px solid var(--border); border-radius: 36px 18px 34px 20px;
+  background: #fffaf4d9; box-shadow: 0 12px 34px #54352d12;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.hobby-card:hover { transform: translateY(-4px) rotate(-.35deg); box-shadow: 0 17px 38px #54352d1c; }
+.hobby-card:nth-child(even) { border-radius: 18px 36px 20px 34px; }
+.hobby-card h3 { margin: 10px 0 12px; font-size: clamp(1.7rem, 3vw, 2.45rem); }
+.hobby-card p { max-width: 440px; color: var(--muted); line-height: 1.65; }
+.hobby-card small { color: var(--olive); font: 600 .69rem/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; }
+.hobby-card .button { display: inline-flex; margin-top: 22px; }
+.hobby-symbol { position: absolute; top: 24px; right: 30px; color: #b78982; font: 500 2.4rem/1 var(--serif); opacity: .72; }
+.hobby-1 { background: linear-gradient(145deg, #fffaf4, #f6e7df); }
+.hobby-2 { background: linear-gradient(145deg, #fffaf4, #edf1df); }
+.hobby-3 { background: linear-gradient(145deg, #fffaf4, #f3e4d5); }
+.hobby-4 { background: linear-gradient(145deg, #fffaf4, #e7edf4); }
+.hobby-note { display: flex; justify-content: center; align-items: center; gap: 10px; margin: 40px auto 0; color: var(--muted); font-family: var(--serif); font-style: italic; }
+.hobby-note p { margin: 0; }
+.hobby-note span { color: #b78982; font-size: 1.4rem; }
+.cooking-gallery-section {
+  margin: 52px 0 12px;
+  padding: 38px;
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  background: #fffaf4c7;
+  text-align: center;
+}
+.cooking-gallery-section h3 { margin: 8px 0 20px; font-size: clamp(1.75rem, 3vw, 2.6rem); }
+.cooking-gallery-section .button { display: inline-flex; }
+.cooking-gallery-toggle {
+  padding: 11px 20px;
+  border: 1px solid #b9a89a;
+  border-radius: 999px;
+  background: #f5e6de;
+  color: #694f47;
+  box-shadow: 0 5px 14px #54352d16;
+  font: 600 .82rem/1 var(--sans);
+  cursor: pointer;
+}
+.cooking-gallery-toggle:hover { background: #efdad0; transform: translateY(-1px); }
+.cooking-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 30px;
+  text-align: left;
+}
+.cooking-gallery figure { margin: 0; overflow: hidden; border-radius: 15px; background: #f1e9df; box-shadow: 0 6px 18px #54352d18; }
+.cooking-gallery img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.cooking-gallery figcaption { padding: 8px 10px; color: var(--muted); font-size: .64rem; }
+.cooking-page { width: min(1180px, calc(100% - 40px)); margin: 20px auto 0; }
+.cooking-back { margin-bottom: 18px; }
+.cooking-back .button { display: inline-flex; }
+.cooking-page .cooking-gallery { margin-top: 0; }
+.drawing-gallery-link { margin-top: 18px; background: linear-gradient(145deg, #fffaf4, #eee8f5); }
+@media (max-width: 900px) { .cooking-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .hobbies-page { width: calc(100% - 24px); margin-top: 12px; }
+  .hobbies-intro { margin-bottom: 30px; }
+  .hobby-grid { grid-template-columns: 1fr; gap: 14px; }
+  .hobby-card { min-height: 0; padding: 30px 27px 27px; }
+  .cooking-gallery-section { margin-top: 32px; padding: 28px 14px; }
+  .cooking-page { width: calc(100% - 24px); margin-top: 8px; }
+  .cooking-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+}
+
+/* Final phone layout: one nav row, a breathing header, and unobtrusive media. */
+@media (max-width: 600px) {
+  .site-header,
+  body:has(.home-hero) .site-header {
+    min-height: 0;
+    padding: 76px 8px 18px;
+  }
+  .site-header h1 {
+    margin: 0;
+    font-size: clamp(2.2rem, 11vw, 2.8rem);
+    white-space: nowrap;
+  }
+  .name-line { width: 180px; margin-top: -1px; }
+  .socials { margin: 7px 0 12px; }
+  .cloud-nav {
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+    gap: 0;
+    margin-top: 4px;
+    overflow: visible;
+  }
+  .cloud {
+    flex: 1 1 20%;
+    width: 20%;
+    min-width: 0;
+    height: 52px;
+  }
+  .cloud span { font-size: clamp(.62rem, 2.6vw, .74rem); }
+  .hobbies-page,
+  .cooking-page { width: calc(100% - 16px); }
+  .hobbies-intro { padding-inline: 7px; }
+  .hobbies-intro h2 { font-size: clamp(2rem, 10vw, 2.6rem); }
+  .hobby-card { padding: 27px 24px 25px; border-radius: 25px 15px 24px 16px; }
+  .hobby-card:nth-child(even) { border-radius: 15px 25px 16px 24px; }
+  .hobby-card .button { width: 100%; justify-content: center; box-sizing: border-box; }
+  .cooking-gallery { gap: 8px; }
+  .cooking-gallery figure { border-radius: 12px; }
+  .cooking-gallery figcaption { padding: 7px 8px; font-size: .58rem; }
+  .simple-vinyl { right: 4px; bottom: 4px; width: 94px; height: 148px; }
+  .simple-record { right: 5px; bottom: 48px; width: 72px; height: 72px; }
+  .simple-label { inset: 24px; }
+  .simple-tonearm { right: 8px; height: 40px; }
+  .simple-now-playing { width: 90px; }
+  .simple-now-playing > span { font-size: .6rem; }
+  .simple-player-controls { gap: 3px; }
+  .simple-player-controls button { width: 23px; height: 22px; }
+  .simple-genre-picker { right: 2px; }
+  .simple-genre-toggle { min-height: 23px; padding: 3px 7px; font-size: .55rem; }
+}
+
 /* Smiski belongs to the nameplate only; it never roams over page content. */
 .header-identity {
   position: relative;

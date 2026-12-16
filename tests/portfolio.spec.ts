@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-const pages = ["index.html", "jobs.html", "portfolio.html", "about.html"];
+const pages = ["index.html", "jobs.html", "portfolio.html", "hobbies.html", "cooking.html", "drawings.html", "about.html"];
 for (const pageName of pages)
   test(`${pageName} renders cleanly`, async ({ page }) => {
     const errors: string[] = [];
@@ -32,6 +32,7 @@ test("brush and stream are removed", async ({ page }) => {
     "index.html",
     "jobs.html",
     "portfolio.html",
+    "hobbies.html",
     "about.html",
   ]) {
     await page.goto(`http://127.0.0.1:4173/${path}`);
@@ -76,6 +77,7 @@ test("all pages fit phone, tablet, and small laptop widths", async ({
       "index.html",
       "jobs.html",
       "portfolio.html",
+      "hobbies.html",
       "about.html",
     ]) {
       await page.setViewportSize({ width, height: 844 });

@@ -42,7 +42,7 @@ type Music = {
   cycleRepeat: () => void;
   addQueue: (t: Track) => void;
 };
-const tracks = catalogueData as Track[];
+const tracks = (catalogueData as Track[]).filter((track) => track.verified);
 const C = createContext<Music | null>(null);
 export function MusicProvider({ children }: { children: React.ReactNode }) {
   const saved = (() => {
@@ -73,6 +73,7 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
       saved.repeat || "off",
     );
   const selected = useRef(track),
+    shuffleBags = useRef<Record<Genre, string[]>>({ kpop: [], bollywood: [], bangla: [] }),
     audio = useRef<HTMLAudioElement | null>(null),
     objectUrl = useRef(""),
     test = useRef(new URLSearchParams(location.search).has("musicTest"));
@@ -183,6 +184,22 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
     setPlayerVisible(true);
     setPlaying(true);
   };
+  const shuffledTrack = (targetGenre: Genre, currentId?: string) => {
+    let bag = shuffleBags.current[targetGenre].filter((id) => id !== currentId);
+    if (!bag.length) {
+      bag = tracks
+        .filter((candidate) => candidate.genre === targetGenre && candidate.id !== currentId)
+        .map((candidate) => candidate.id);
+      for (let index = bag.length - 1; index > 0; index--) {
+        const swap = Math.floor(Math.random() * (index + 1));
+        [bag[index], bag[swap]] = [bag[swap], bag[index]];
+      }
+    }
+    const id = bag.pop();
+    shuffleBags.current[targetGenre] = bag;
+    return tracks.find((candidate) => candidate.id === id)
+      || tracks.find((candidate) => candidate.genre === targetGenre)!;
+  };
   const next = () => {
     if (repeat === "track") {
       choose(selected.current);
@@ -194,13 +211,7 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
       choose(first);
       return;
     }
-    const list = tracks.filter((t) => t.genre === selected.current.genre),
-      i = list.findIndex((t) => t.id === selected.current.id);
-    choose(
-      shuffle
-        ? list[Math.floor(Math.random() * list.length)]
-        : list[(i + 1) % list.length],
-    );
+    choose(shuffledTrack(selected.current.genre, selected.current.id));
   };
   const previous = () => {
     const list = tracks.filter((t) => t.genre === track.genre),
@@ -218,7 +229,8 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
   };
   const setGenre = (g: Genre) => {
     setGenreState(g);
-    choose(tracks.find((t) => t.genre === g)!);
+    shuffleBags.current[g] = [];
+    choose(shuffledTrack(g));
   };
   const seek = (n: number) => {
     if (audio.current && !test.current) audio.current.currentTime = n;
