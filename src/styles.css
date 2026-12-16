@@ -4361,6 +4361,118 @@ body:has(.home-hero) .home-hero {
   .simple-genre-toggle { min-height: 23px; padding: 3px 7px; font-size: .55rem; }
 }
 
+/* Cohesive phone-sized vinyl controller with comfortable touch targets. */
+@media (max-width: 600px) {
+  .simple-vinyl {
+    right: 7px;
+    bottom: 7px;
+    width: 118px;
+    height: 174px;
+  }
+  .simple-record {
+    right: auto;
+    bottom: 57px;
+    left: 22px;
+    width: 76px;
+    height: 76px;
+  }
+  .simple-label { inset: 26px; }
+  .simple-tonearm { top: 5px; right: 8px; height: 43px; }
+  .simple-genre-picker {
+    top: 0;
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .simple-genre-toggle {
+    min-height: 25px;
+    padding: 4px 9px;
+    background: #fffaf4f2;
+    box-shadow: 0 3px 10px #54352d20;
+  }
+  .simple-genres {
+    right: 50%;
+    transform-origin: top center;
+    translate: 50% 0;
+  }
+  .simple-genre-picker.open .simple-genres { transform: none; }
+  .simple-now-playing {
+    right: 0;
+    bottom: 0;
+    width: 118px;
+    min-height: 48px;
+    padding: 0;
+    box-sizing: border-box;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .simple-now-playing > span {
+    width: max-content;
+    max-width: 108px;
+    margin: 0 auto;
+    padding: 3px 8px;
+    border: 1px solid color-mix(in srgb, var(--record-label) 18%, var(--border));
+    border-radius: 999px;
+    background: #fffaf4e8;
+    box-shadow: 0 2px 7px #54352d12;
+    font-size: .58rem;
+  }
+  .simple-player-controls { align-items: center; gap: 7px; margin-top: 5px; }
+  .simple-player-controls button {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-color: color-mix(in srgb, var(--record-label) 30%, var(--border));
+    background: #fffaf4ed;
+    box-shadow: 0 3px 9px #54352d1a;
+  }
+  .simple-player-controls button:nth-child(2) {
+    width: 34px;
+    height: 34px;
+    border-color: color-mix(in srgb, var(--record-label) 55%, var(--border));
+    background: color-mix(in srgb, var(--record-label) 10%, #fffaf4);
+  }
+  .simple-player-controls svg { width: 13px; height: 13px; stroke-width: 2; }
+  .simple-player-controls button:nth-child(2) svg { width: 15px; height: 15px; }
+  .vinyl-loading { animation: record-spin .9s linear infinite; }
+  .simple-player-controls button:hover,
+  .simple-player-controls button:focus-visible {
+    background: #fff;
+    transform: translateY(-1px);
+  }
+}
+
+/* Keep the phone controls visually identical to the restrained desktop set. */
+@media (max-width: 600px) {
+  .simple-now-playing > span {
+    display: block;
+    width: auto;
+    max-width: 106px;
+    margin: 0 auto;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    font-size: .6rem;
+  }
+  .simple-player-controls { gap: 5px; margin-top: 6px; }
+  .simple-player-controls button,
+  .simple-player-controls button:nth-child(2) {
+    width: 27px;
+    height: 25px;
+    border-color: color-mix(in srgb, var(--record-label) 35%, var(--border));
+    background: #fffaf4;
+    box-shadow: none;
+  }
+  .simple-player-controls svg,
+  .simple-player-controls button:nth-child(2) svg { width: 12px; height: 12px; }
+  .simple-player-controls button:hover,
+  .simple-player-controls button:focus-visible { background: #fffaf4; transform: none; }
+}
+
 /* Smiski belongs to the nameplate only; it never roams over page content. */
 .header-identity {
   position: relative;

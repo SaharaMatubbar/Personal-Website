@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { LoaderCircle, Pause, Play, SkipBack, SkipForward } from "lucide-react";
 import { useMusic } from "./MusicProvider";
 import type { Genre } from "./types";
 const genres: { id: Genre; label: string }[] = [
@@ -91,16 +92,16 @@ export function VinylPlayer() {
           {m.loading ? "Preparing…" : m.track.title}
         </span>
         <div className="simple-player-controls">
-          <button type="button" onClick={m.previous} aria-label="Previous song">←</button>
+          <button type="button" onClick={m.previous} aria-label="Previous song"><SkipBack aria-hidden="true" /></button>
           <button
             type="button"
             onClick={m.toggle}
             disabled={m.loading}
             aria-label={m.playing ? "Pause" : "Play"}
           >
-            {m.loading ? "…" : m.playing ? "Ⅱ" : "▶"}
+            {m.loading ? <LoaderCircle className="vinyl-loading" aria-hidden="true" /> : m.playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
           </button>
-          <button type="button" onClick={m.next} aria-label="Next song">→</button>
+          <button type="button" onClick={m.next} aria-label="Next song"><SkipForward aria-hidden="true" /></button>
         </div>
         {m.error && <small role="alert" title={m.error}>Couldn’t play</small>}
       </div>
