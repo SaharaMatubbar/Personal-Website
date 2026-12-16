@@ -2468,15 +2468,15 @@ main {
   }
 }
 
-/* Restored simple vinyl with a visible provider box while playing. */
+/* Vinyl player with browser-cached audio controls. */
 .simple-vinyl {
   --record-label: #75609a;
   position: fixed;
   z-index: 90;
   right: 18px;
   bottom: 16px;
-  width: 132px;
-  height: 164px;
+  width: 140px;
+  height: 205px;
   font-family: var(--sans);
 }
 .simple-vinyl.bollywood {
@@ -2488,7 +2488,7 @@ main {
 .simple-record {
   position: absolute;
   right: 4px;
-  bottom: 0;
+  bottom: 50px;
   width: 116px;
   height: 116px;
   border: 0;
@@ -2657,61 +2657,51 @@ main {
   border-color: color-mix(in srgb, var(--record-label) 45%, var(--border));
   background: color-mix(in srgb, var(--record-label) 10%, #fff9f1);
 }
-.simple-video {
+.simple-now-playing {
   position: absolute;
-  right: 146px;
+  right: 0;
   bottom: 0;
-  width: 280px;
-  padding: 7px;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  background: #fff9f3;
-  box-shadow: 0 10px 28px #49352d2b;
-  opacity: 0;
-  visibility: hidden;
-  translate: 12px 0;
-  transition: 0.3s;
+  width: 132px;
+  text-align: center;
 }
-.simple-vinyl.player-visible .simple-video {
-  opacity: 1;
-  visibility: visible;
-  translate: 0;
-}
-.simple-video-close {
+.simple-now-playing > span {
   display: block;
-  margin: 0 0 6px auto;
-  padding: 2px 5px;
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  font: 600 0.58rem/1 var(--sans);
+  overflow: hidden;
+  color: color-mix(in srgb, var(--record-label) 78%, #493c36);
+  font: 600 .68rem/1.2 var(--sans);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.simple-player-controls {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 6px;
+}
+.simple-player-controls button {
+  border: 1px solid color-mix(in srgb, var(--record-label) 35%, var(--border));
+  border-radius: 999px;
+  width: 26px;
+  height: 24px;
+  padding: 0;
+  background: #fffaf4;
+  color: var(--record-label);
+  font: 700 .65rem/1 var(--sans);
   cursor: pointer;
 }
-.simple-video-close:hover,
-.simple-video-close:focus-visible {
-  color: var(--record-label);
-  text-decoration: underline;
-}
-.simple-video iframe,
-.simple-video #youtube-engine {
-  display: block;
-  width: 280px;
-  height: 152px;
-  min-height: 152px;
-  border: 0;
-  border-radius: 9px;
-  background: #201d1d;
-}
+.simple-player-controls button:disabled { cursor: wait; opacity: .65; }
+.simple-now-playing small { display: block; margin-top: 3px; color: #9a3f3f; font-size: .55rem; }
 @media (max-width: 600px) {
   .simple-vinyl {
     right: 7px;
     bottom: 7px;
-    width: 102px;
-    height: 130px;
+    width: 110px;
+    height: 166px;
   }
   .simple-record {
     width: 86px;
     height: 86px;
+    bottom: 52px;
   }
   .simple-label {
     inset: 29px;
@@ -2725,23 +2715,13 @@ main {
     scale: 0.88;
     transform-origin: center;
   }
-  .simple-video {
-    position: fixed;
-    right: 8px;
-    bottom: 126px;
-    width: 280px;
-  }
-  .simple-video iframe,
-  .simple-video #youtube-engine {
-    min-height: 152px;
-  }
+  .simple-now-playing { width: 106px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .simple-vinyl.playing .simple-disc {
     animation: none;
   }
-  .simple-tonearm,
-  .simple-video {
+  .simple-tonearm {
     transition: none;
   }
 }
@@ -4212,5 +4192,172 @@ body:has(.home-hero) .home-hero {
   }
   body:has(.home-hero) .home-hero {
     margin-top: 10px;
+  }
+}
+
+/* Final Smiski behavior: persistent above the name with a side-facing note. */
+.header-identity .watercolour-friend[class*="spot-top-"] {
+  top: -48px;
+  right: auto;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.header-identity .watercolour-friend.spot-top-left { left: 24%; }
+.header-identity .watercolour-friend.spot-top-center { left: 50%; }
+.header-identity .watercolour-friend.spot-top-right { left: 76%; }
+.header-identity .watercolour-friend[class*="spot-top-"]:hover {
+  transform: translateX(-50%) translateY(-2px) rotate(-2deg);
+}
+.header-identity .watercolour-friend.bubble-left .friend-thought,
+.header-identity .watercolour-friend.bubble-left.thinking .friend-thought {
+  right: calc(100% + 7px);
+  bottom: 17px;
+  left: auto;
+  transform: none;
+}
+.header-identity .watercolour-friend.bubble-right .friend-thought,
+.header-identity .watercolour-friend.bubble-right.thinking .friend-thought {
+  right: auto;
+  bottom: 17px;
+  left: calc(100% + 7px);
+  transform: none;
+}
+@media (max-width: 600px) {
+  .header-identity .watercolour-friend[class*="spot-top-"] { top: -43px; }
+  .header-identity .watercolour-friend.spot-top-left { left: 28%; }
+  .header-identity .watercolour-friend.spot-top-center { left: 50%; }
+  .header-identity .watercolour-friend.spot-top-right { left: 72%; }
+  .header-identity .watercolour-friend.bubble-left .friend-thought,
+  .header-identity .watercolour-friend.bubble-left.thinking .friend-thought {
+    right: calc(100% + 4px);
+  }
+  .header-identity .watercolour-friend.bubble-right .friend-thought,
+  .header-identity .watercolour-friend.bubble-right.thinking .friend-thought {
+    left: calc(100% + 4px);
+  }
+}
+
+/* Smiski belongs to the nameplate only; it never roams over page content. */
+.header-identity {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+}
+.header-identity .watercolour-friend {
+  position: absolute;
+  z-index: 3;
+  top: -8px;
+  left: -66px;
+  width: 62px;
+  height: 78px;
+  opacity: 0;
+  translate: none;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.header-identity .watercolour-friend.appeared {
+  opacity: .88;
+  pointer-events: auto;
+}
+.header-identity .watercolour-friend.spot-right {
+  right: -66px;
+  left: auto;
+}
+.header-identity .watercolour-friend.spot-top {
+  top: -48px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.header-identity .watercolour-friend:hover {
+  opacity: 1;
+  transform: translateY(-2px) rotate(-2deg);
+}
+.header-identity .watercolour-friend.spot-top:hover {
+  transform: translateX(-50%) translateY(-2px) rotate(-2deg);
+}
+.header-identity .watercolour-friend img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.header-identity .friend-thought {
+  left: 40%;
+  bottom: calc(100% - 2px);
+  width: 122px;
+  font-size: .62rem;
+  text-align: center;
+  border-radius: 13px;
+  box-shadow: 0 5px 18px #45502d24;
+}
+.header-identity .watercolour-friend.spot-left .friend-thought {
+  right: calc(100% + 7px);
+  bottom: 18px;
+  left: auto;
+  transform: translateX(5px);
+}
+.header-identity .watercolour-friend.spot-left.thinking .friend-thought {
+  transform: translateX(0);
+}
+.header-identity .watercolour-friend.spot-right .friend-thought {
+  right: auto;
+  bottom: 18px;
+  left: calc(100% + 7px);
+  transform: translateX(-5px);
+}
+.header-identity .watercolour-friend.spot-right.thinking .friend-thought {
+  transform: translateX(0);
+}
+.header-identity .watercolour-friend.spot-top .friend-thought {
+  right: auto;
+  bottom: calc(100% + 5px);
+  left: 50%;
+  transform: translate(-50%, 5px);
+}
+.header-identity .watercolour-friend.spot-top.thinking .friend-thought {
+  transform: translate(-50%, 0);
+}
+@media (max-width: 600px) {
+  .header-identity .watercolour-friend {
+    top: -37px;
+    left: 24%;
+    width: 48px;
+    height: 60px;
+    transform: translateX(-50%);
+  }
+  .header-identity .watercolour-friend.spot-right {
+    right: 12%;
+    left: auto;
+    transform: translateX(50%);
+  }
+  .header-identity .watercolour-friend.spot-top {
+    top: -43px;
+    left: 50%;
+  }
+  .header-identity .watercolour-friend:hover {
+    transform: translateX(-50%) translateY(-2px);
+  }
+  .header-identity .watercolour-friend.spot-right:hover {
+    transform: translateX(50%) translateY(-2px);
+  }
+  .header-identity .friend-thought {
+    width: 108px;
+  }
+  .header-identity .watercolour-friend.spot-left .friend-thought {
+    right: auto;
+    bottom: calc(100% + 3px);
+    left: -10px;
+    transform: translateY(5px);
+  }
+  .header-identity .watercolour-friend.spot-left.thinking .friend-thought {
+    transform: translateY(0);
+  }
+  .header-identity .watercolour-friend.spot-right .friend-thought {
+    right: -10px;
+    bottom: calc(100% + 3px);
+    left: auto;
+    transform: translateY(5px);
+  }
+  .header-identity .watercolour-friend.spot-right.thinking .friend-thought {
+    transform: translateY(0);
   }
 }

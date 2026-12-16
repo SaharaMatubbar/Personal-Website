@@ -8,8 +8,16 @@ Live website: [web.cs.dal.ca/~matubbar](https://web.cs.dal.ca/~matubbar/)
 
 ```sh
 npm install
+npm run check:media-tools
 npm run dev
 ```
+
+The vinyl player requires `yt-dlp` and FFmpeg on the server. During local
+development Vite handles `/api/audio/extract`; the production build includes a
+PHP endpoint for Timberlea at `api/audio/extract.php`. Both implementations
+stream audio without creating a persistent server file. The finished MP3 is
+cached in the visitor's browser, and only exact ID/URL pairs from
+`src/music/catalogue.json` are accepted.
 
 ## Verification and production build
 

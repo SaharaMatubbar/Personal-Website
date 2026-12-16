@@ -10,7 +10,7 @@ import {
 import { BotanicalCorner } from "./Art";
 import { awards, experiences, projects } from "./data";
 import { useRouter } from "./router";
-import { SmiskiCompanion } from "./companion/SmiskiCompanion";
+import { VinylPlayer } from "./music/VinylPlayer";
 function ProjectCard({ project }: { project: (typeof projects)[number] }) {
   return (
     <motion.article
@@ -258,7 +258,7 @@ export default function App() {
   return (
     <>
       <Layout active={active}>{content}</Layout>
-      <SmiskiCompanion />
+      <VinylPlayer />
     </>
   );
 }

@@ -7,6 +7,7 @@ import {
   useState,
 } from "react";
 import catalogueData from "./catalogue.json";
+import { getTrackAudio } from "./audioCache";
 import type { Genre, Track } from "./types";
 type PlayerState = "collapsed" | "compact" | "expanded";
 type Music = {
@@ -19,6 +20,8 @@ type Music = {
   volume: number;
   progress: number;
   duration: number;
+  loading: boolean;
+  error: string;
   view: PlayerState;
   queue: Track[];
   favorites: string[];
@@ -59,6 +62,8 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
     [volume, setVolumeState] = useState(saved.volume ?? 70),
     [progress, setProgress] = useState<number>(saved.progress || 0),
     [duration, setDuration] = useState(0),
+    [loading, setLoading] = useState(false),
+    [error, setError] = useState(""),
     [view, setView] = useState<PlayerState>(saved.view || "collapsed"),
     [queue, setQueue] = useState<Track[]>([]),
     [favorites, setFavorites] = useState<string[]>(saved.favorites || []),
@@ -68,11 +73,70 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
       saved.repeat || "off",
     );
   const selected = useRef(track),
+    audio = useRef<HTMLAudioElement | null>(null),
+    objectUrl = useRef(""),
     test = useRef(new URLSearchParams(location.search).has("musicTest"));
+  if (!audio.current && typeof Audio !== "undefined") audio.current = new Audio();
   useEffect(() => {
     selected.current = track;
   }, [track]);
   useEffect(() => setReady(true), []);
+  useEffect(() => {
+    const player = audio.current;
+    if (!player || test.current || !playerVisible) return;
+    const controller = new AbortController();
+    let disposed = false;
+    setLoading(true);
+    setError("");
+    getTrackAudio(track.id, track.officialUrl, controller.signal)
+      .then((blob) => {
+        if (disposed) return;
+        if (objectUrl.current) URL.revokeObjectURL(objectUrl.current);
+        objectUrl.current = URL.createObjectURL(blob);
+        player.src = objectUrl.current;
+        player.volume = volume / 100;
+        setLoading(false);
+        if (playing) player.play().catch(() => setPlaying(false));
+      })
+      .catch((reason: unknown) => {
+        if (disposed || controller.signal.aborted) return;
+        setLoading(false);
+        setPlaying(false);
+        setError(reason instanceof Error ? reason.message : "Unable to load audio.");
+      });
+    return () => {
+      disposed = true;
+      controller.abort();
+    };
+  }, [track, playerVisible]);
+  useEffect(() => {
+    const player = audio.current;
+    if (!player || test.current) return;
+    player.volume = volume / 100;
+  }, [volume]);
+  useEffect(() => {
+    const player = audio.current;
+    if (!player || test.current || loading || !player.src) return;
+    if (playing) player.play().catch(() => setPlaying(false));
+    else player.pause();
+  }, [playing, loading]);
+  useEffect(() => {
+    const player = audio.current;
+    if (!player || test.current) return;
+    const update = () => setProgress(player.currentTime || 0);
+    const metadata = () => setDuration(Number.isFinite(player.duration) ? player.duration : 0);
+    const ended = () => next();
+    player.addEventListener("timeupdate", update);
+    player.addEventListener("loadedmetadata", metadata);
+    player.addEventListener("ended", ended);
+    return () => {
+      player.removeEventListener("timeupdate", update);
+      player.removeEventListener("loadedmetadata", metadata);
+      player.removeEventListener("ended", ended);
+      player.pause();
+      if (objectUrl.current) URL.revokeObjectURL(objectUrl.current);
+    };
+  }, []);
   useEffect(() => {
     const id = setInterval(() => {
       if (test.current) {
@@ -146,7 +210,7 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
   const toggle = () => {
     if (!ready) return;
     setPlayerVisible(true);
-    setPlaying(true);
+    setPlaying((value) => !value);
   };
   const closePlayer = () => {
     setPlaying(false);
@@ -157,6 +221,7 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
     choose(tracks.find((t) => t.genre === g)!);
   };
   const seek = (n: number) => {
+    if (audio.current && !test.current) audio.current.currentTime = n;
     setProgress(n);
   };
   const setVolume = (n: number) => {
@@ -172,6 +237,8 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
     volume,
     progress,
     duration,
+    loading,
+    error,
     view,
     queue,
     favorites,

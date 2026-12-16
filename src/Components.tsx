@@ -13,6 +13,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { BotanicalCorner, Butterflies } from "./Art";
 import { photos } from "./data";
 import { Link } from "./router";
+import { SmiskiCompanion } from "./companion/SmiskiCompanion";
 
 const links = [
   ["Home", "index.html"],
@@ -55,10 +56,13 @@ export function Header({ active }: { active: string }) {
       <BotanicalCorner />
       <BotanicalCorner side="right" />
       <Butterflies />
-      <h1>Sahara Matubbar</h1>
-      <svg className="name-line" viewBox="0 0 220 18" aria-hidden="true">
-        <path d="M3 11c45-9 88 6 133-1 28-5 50-3 80 2" />
-      </svg>
+      <div className="header-identity">
+        <SmiskiCompanion />
+        <h1>Sahara Matubbar</h1>
+        <svg className="name-line" viewBox="0 0 220 18" aria-hidden="true">
+          <path d="M3 11c45-9 88 6 133-1 28-5 50-3 80 2" />
+        </svg>
+      </div>
       <SocialLinks />
       <nav className="cloud-nav" aria-label="Main navigation">
         {links.map(([label, url]) => (
