@@ -4473,6 +4473,69 @@ body:has(.home-hero) .home-hero {
   .simple-player-controls button:focus-visible { background: #fffaf4; transform: none; }
 }
 
+/* Flat, aligned phone navigation; desktop keeps the watercolour clouds. */
+@media (max-width: 600px) {
+  .cloud-nav { gap: 5px; padding-inline: 4px; box-sizing: border-box; }
+  .cloud {
+    flex: 1 1 0;
+    width: auto;
+    height: 34px;
+    border: 1px solid #ddcfc1;
+    border-radius: 999px;
+    background: #fffaf4d9;
+    box-shadow: none;
+    animation: none;
+    transform: none;
+  }
+  .cloud svg { display: none; }
+  .cloud span {
+    position: static;
+    color: #5d4941;
+    font-size: clamp(.58rem, 2.35vw, .68rem);
+    line-height: 1;
+  }
+  .cloud.active {
+    border-color: #bdc578;
+    background: #e7ecad;
+  }
+  .cloud:hover,
+  .cloud:focus-visible {
+    transform: none;
+    background: #f7eee5;
+  }
+  .cloud.active:hover,
+  .cloud.active:focus-visible { background: #e7ecad; }
+}
+
+/* Keep mobile clouds, but lock every one to the same baseline. */
+@media (max-width: 600px) {
+  .cloud-nav { gap: 2px; }
+  .cloud,
+  .cloud.active,
+  .cloud:hover,
+  .cloud:focus-visible,
+  .cloud.active:hover,
+  .cloud.active:focus-visible {
+    height: 46px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    animation: none;
+    transform: none;
+    translate: none;
+  }
+  .cloud svg {
+    display: block;
+    filter: none;
+  }
+  .cloud span {
+    position: relative;
+    z-index: 1;
+    font-size: clamp(.57rem, 2.25vw, .66rem);
+    transform: translateY(3px);
+  }
+}
+
 /* Smiski belongs to the nameplate only; it never roams over page content. */
 .header-identity {
   position: relative;
