@@ -36,3 +36,9 @@ The companion lives above route content, so it remains mounted across Home, Jobs
 ## Artwork and fonts
 
 All botanical, cloud, and river artwork is original SVG/CSS created for this site. The personal photographs and social icons were supplied with the existing portfolio. Fraunces, Outfit, and Caveat are loaded from Google Fonts and distributed under their respective SIL Open Font Licenses.
+
+## Cooking photos
+
+The Cooking page follows the order in `src/cooking-gallery.json`. To feature a new photo, put the original in `photos/cooking/` and add its filename and capture date to the JSON list. Replacing a selected photo while the dev server runs refreshes its preview automatically.
+
+Development and production builds reuse unchanged 640px WebP previews. Include the generated files from `src/cooking-previews/` with the gallery list when sharing the project so it can build without the private originals.

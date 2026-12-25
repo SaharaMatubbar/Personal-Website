@@ -1,21 +1,243 @@
-export type Experience={category:'Co-op'|'On-campus'|'Part-time'|'Volunteering';org:string;role:string;date:string;details:string[];tags?:string[]};
-export const experiences:Experience[]=[
-{category:'Co-op',org:'Irving Oil',role:'IT Service Desk Analyst',date:'Jan 2026 — Aug 2026',details:['Provided production IT support using ServiceNow, Active Directory, Duo, and Azure MFA for access, authentication, software, hardware, and system incidents.','Troubleshot Windows, macOS, account access, MFA, and endpoint issues through phone, chat, and email.','Documented incidents, updated ticket records, followed escalation procedures, and resolved technical issues while reducing unnecessary handoffs.'],tags:['ServiceNow','Active Directory','Azure MFA','IT support']},
-{category:'Co-op',org:'Nova Scotia Health · OPOR Change Management',role:'Student Analyst',date:'May 2025 — Aug 2025',details:['Cleaned, transformed, and analyzed operational data using Excel and Power BI to support OPOR change-management reporting.','Built Power BI visualizations and presented them to senior leaders to communicate trends, progress, and reporting gaps.','Designed PowerApps survey forms to collect structured progress data and support tracking of OPOR implementation activities.'],tags:['Power BI','Excel','PowerApps','Data analysis']},
-{category:'Co-op',org:'Ubisoft Entertainment Inc.',role:'Junior Programmer Co-op',date:'May 2024 — Aug 2024',details:['Developed and debugged features across three projects using ThreeJS, Unity, and C#, including UI and gameplay components.','Tested implementations, fixed technical issues, and iterated on project functionality based on team feedback.','Worked in a collaborative development environment using version control, team reviews, and technical presentations.'],tags:['Three.js','Unity','C#','Git']},
-{category:'On-campus',org:'Dalhousie University · Faculty of Computer Science',role:'Research Assistant, Teaching Assistant & Marker',date:'May 2023 — Apr 2026',details:['Supported CSCI 1105, CSCI 1170, CSCI 2134, CSCI 2170, and CSCI 3130 through programming tutorials, grading, labs, workshops, and research support.','Led a team of approximately 15 TAs by organizing tutorial structure, preparing technical materials, and coordinating support for in-person and remote students.','Graded programming assignments and exams, provided technical feedback, prepared weekly course updates, and supported data annotation and analysis tasks.']},
-{category:'On-campus',org:'Dalhousie Residence Life',role:'Community Safety Team Member',date:'Aug 2025 — Dec 2025',details:['Completed regular rounds of residence buildings and common areas to help maintain a safe and peaceful environment.','Responded to incidents, supported students, provided basic first aid when required, and contacted additional support when necessary.','Wrote shift incident reports so important information was properly documented.']},
-{category:'Part-time',org:'Independent Creative Work',role:'Professional Henna Artist',date:'Ongoing',details:['Create detailed, personalized henna designs for clients and special occasions.','Adapt designs to individual preferences while providing a welcoming and professional client experience.','Manage the creative process from design planning through careful application.'],tags:['Henna design','Client service','Creative work']},
-{category:'Part-time',org:'Winners',role:'Retail Sales Associate',date:'Jan 2024 — Present',details:['Work across jewellery, fitting rooms, and cash based on daily store needs.','Help customers with purchases and product questions while providing friendly service.','Process purchases and returns accurately, maintain organized customer areas, and work efficiently during busy weekends and holiday periods.']},
-{category:'Part-time',org:'Curry Village',role:'Cashier & Server',date:'Apr 2023 — Dec 2023',details:['Took customer orders and ensured they were prepared and served correctly.','Handled cash and card payments and provided friendly counter service.','Worked with team members during busy periods and kept customer and service areas clean and organized.']},
-{category:'Volunteering',org:'Computer Science Society',role:'Bachelor of Applied Computer Science Representative',date:'Apr 2025 — Apr 2026',details:['Represented Bachelor of Applied Computer Science students in society discussions and activities.']},
-{category:'Volunteering',org:'Dalhousie Women in Tech Society',role:'Treasurer, Marketing and PR Representative',date:'Aug 2024 — Apr 2026',details:['Supported the society through treasury, marketing, and public-relations responsibilities.']},
-{category:'Volunteering',org:'Dalhousie Tech Career Fair',role:'Student Volunteer',date:'Aug 2023 — Jan 2025',details:['Helped with student-facing event support at the Dalhousie Tech Career Fair.']},
-{category:'Volunteering',org:'ShiftKey Labs',role:'Student Volunteer',date:'May 2023 — Jan 2025',details:['Supported student events and community activities as a volunteer.']},
-{category:'Volunteering',org:'Dalhousie University',role:'Student PR Representative — Yearbook and Website',date:'Jan 2024 — Dec 2024',details:['Contributed to yearbook and website communications as a student representative.']},
-{category:'Volunteering',org:'Dalhousie University',role:'Course Representative, CSCI 1105 and CSCI 2141',date:'Jan 2023 — Apr 2024',details:['Represented students enrolled in CSCI 1105 and CSCI 2141.']},
-{category:'Volunteering',org:'Dalhousie International Centre',role:'Orientation Support Volunteer',date:'Aug 2023 — Apr 2024',details:['Helped support incoming students during orientation activities.']},
-{category:'Volunteering',org:'Dalhousie Convocation',role:'Student Volunteer',date:'Aug 2023 — Oct 2023',details:['Supported convocation activities as a student volunteer.']}];
+export type Experience={category:'Co-op'|'On-campus'|'Part-time'|'Volunteering';org:string;role:string;date:string;description:string;tags?:string[]};
+export const experiences: Experience[] = [
+  {
+    category: "Co-op",
+    org: "Irving Oil",
+    role: "IT Service Desk Analyst",
+    date: "Jan 2026 — Aug 2026",
+    description: "Resolved sign-in, software and device issues for staff. Logged and escalated incidents in ServiceNow.",
+    tags: [
+      "ServiceNow",
+      "Active Directory",
+      "Azure MFA",
+      "IT support"
+    ]
+  },
+  {
+    category: "Co-op",
+    org: "Nova Scotia Health Authority",
+    role: "Student Analyst, Organizational Change Management, OPOR",
+    date: "May 2025 — Aug 2025",
+    description: "Built Power BI reports and PowerApps surveys to track progress on OPOR.",
+    tags: [
+      "Power BI",
+      "Excel",
+      "PowerApps",
+      "Data analysis"
+    ]
+  },
+  {
+    category: "Co-op",
+    org: "Ubisoft Halifax",
+    role: "Junior Programmer",
+    date: "May 2024 — Aug 2024",
+    description: "Built and tested interface and gameplay features across three projects.",
+    tags: [
+      "Three.js",
+      "Unity",
+      "C#",
+      "Git"
+    ]
+  },
+  {
+    category: "On-campus",
+    org: "Dalhousie University",
+    role: "Teaching Assistant · CSCI 1105",
+    date: "Oct 2026 — Present",
+    description: "Help students debug their first programs."
+  },
+  {
+    category: "On-campus",
+    org: "Dalhousie University",
+    role: "Teaching Assistant · CSCI 1170",
+    date: "Sep 2026 — Present",
+    description: "Guide students through web development tutorials and assignments."
+  },
+  {
+    category: "On-campus",
+    org: "Dalhousie University",
+    role: "Research Assistant · CSEd",
+    date: "Sep 2024 — Apr 2026",
+    description: "Annotated and analyzed data for computer science education research."
+  },
+  {
+    category: "On-campus",
+    org: "Dalhousie University",
+    role: "Marker · CSCI 2134",
+    date: "Oct 2025 — Dec 2025",
+    description: "Graded programming assignments and explained how to improve solutions."
+  },
+  {
+    category: "On-campus",
+    org: "Dalhousie University",
+    role: "Teaching Assistant and Marker · CSCI 3130",
+    date: "Sep 2025 — Dec 2025",
+    description: "Helped students with software engineering projects and graded coursework."
+  },
+  {
+    category: "On-campus",
+    org: "Dalhousie University",
+    role: "Community Safety Team (CST)",
+    date: "Aug 2025 — Dec 2025",
+    description: "Patrolled residences, responded to incidents and provided first aid when needed."
+  },
+  {
+    category: "On-campus",
+    org: "Dalhousie University",
+    role: "Head Teaching Assistant and Marker · CSCI 1170",
+    date: "Jan 2025 — Dec 2025",
+    description: "Led about 15 teaching assistants and coordinated online and in-person tutorials."
+  },
+  {
+    category: "On-campus",
+    org: "Dalhousie University",
+    role: "Teaching Assistant and Marker · CSCI 2170",
+    date: "Jan 2025 — May 2025",
+    description: "Guided web development exercises and graded assignments."
+  },
+  {
+    category: "On-campus",
+    org: "Dalhousie University",
+    role: "Teaching Assistant and Marker · CSCI 1170",
+    date: "Sep 2024 — Dec 2024",
+    description: "Ran programming tutorials and gave feedback on assignments."
+  },
+  {
+    category: "On-campus",
+    org: "Dalhousie University",
+    role: "Marker · CSCI 1170",
+    date: "Jan 2024 — Apr 2024",
+    description: "Reviewed web development assignments and gave technical feedback.",
+    tags: [
+      "React",
+      "CSS"
+    ]
+  },
+  {
+    category: "Part-time",
+    org: "TJX Canada · Winners",
+    role: "Cashier / Jewellery Associate",
+    date: "Feb 2024 — Present",
+    description: "Help customers choose jewellery and handle purchases and returns."
+  },
+  {
+    category: "Part-time",
+    org: "Independent Creative Work",
+    role: "Professional Henna Artist",
+    date: "Ongoing",
+    description: "Create custom henna designs for clients and special occasions.",
+    tags: [
+      "Henna design",
+      "Client service",
+      "Creative work"
+    ]
+  },
+  {
+    category: "Part-time",
+    org: "Curry Village Indian Restaurant",
+    role: "Server / Cashier",
+    date: "Aug 2023 — Nov 2023",
+    description: "Served meals, managed online orders and processed payments."
+  },
+  {
+    category: "Volunteering",
+    org: "Dalhousie Computer Science Society",
+    role: "Bachelor of Applied Computer Science Representative",
+    date: "Apr 2025 — Apr 2026",
+    description: "Represented applied computer science students in society discussions."
+  },
+  {
+    category: "Volunteering",
+    org: "Dalhousie Women in Technology Society (WiTS)",
+    role: "Treasurer",
+    date: "Apr 2025 — Apr 2026",
+    description: "Tracked funds and expenses for society events."
+  },
+  {
+    category: "Volunteering",
+    org: "Dalhousie Women in Technology Society (WiTS)",
+    role: "Marketing and Public Relations Representative",
+    date: "Aug 2024 — Apr 2025",
+    description: "Promoted society events and shared updates with students."
+  },
+  {
+    category: "Volunteering",
+    org: "ShiftKey Labs",
+    role: "Volunteer",
+    date: "May 2023 — Present",
+    description: "Set up events, arrange catering and welcome guests."
+  },
+  {
+    category: "Volunteering",
+    org: "Dalhousie Faculty of Computer Science",
+    role: "Student Volunteer",
+    date: "Apr 2023 — Present",
+    description: "Coordinate setup, catering and cleanup for faculty events."
+  },
+  {
+    category: "Volunteering",
+    org: "Dalhousie University",
+    role: "Student PR Representative — Yearbook and Website",
+    date: "Jan 2024 — Dec 2024",
+    description: "Helped prepare updates for the yearbook and website."
+  },
+  {
+    category: "Volunteering",
+    org: "Dalhousie University",
+    role: "Winter Welcome Day Volunteer",
+    date: "Winter 2024",
+    description: "Checked in new students and helped them find refreshments."
+  },
+  {
+    category: "Volunteering",
+    org: "Dalhousie University",
+    role: "International Student Orientation Volunteer",
+    date: "Aug 2023 — Apr 2024",
+    description: "Prepared the orientation space and welcomed new students."
+  },
+  {
+    category: "Volunteering",
+    org: "Dalhousie University",
+    role: "Course Representative · CSCI 2141",
+    date: "Sep 2023 — Dec 2023",
+    description: "Shared classmates’ feedback with the database systems teaching team."
+  },
+  {
+    category: "Volunteering",
+    org: "Dalhousie University",
+    role: "Fall Convocation Volunteer",
+    date: "Fall 2023",
+    description: "Distributed invitations and degree parchments to graduates."
+  },
+  {
+    category: "Volunteering",
+    org: "Dalhousie University",
+    role: "Tech Career Fair Volunteer",
+    date: "2023",
+    description: "Registered students and employers at the career fair."
+  },
+  {
+    category: "Volunteering",
+    org: "Shakespeare By The Sea",
+    role: "Usher",
+    date: "Jul 2023 — Aug 2023",
+    description: "Checked tickets and helped audience members find their seats."
+  },
+  {
+    category: "Volunteering",
+    org: "Dalhousie University",
+    role: "Course Representative · CSCI 1105",
+    date: "Jan 2023 — Mar 2023",
+    description: "Brought student feedback to the introductory programming teaching team."
+  },
+  {
+    category: "Volunteering",
+    org: "Bangladesh National Cadet Corps (BNCC)",
+    role: "Cadet Corporal",
+    date: "Sep 2019 — Aug 2021",
+    description: "Led cadet groups at camps and welcomed international delegates."
+  }
+];
 
 export const projects=[
 {tone:'lavender',category:'HCI research project',date:'December 2026',title:'Small Claims Court Guide',description:'Researched, designed, and evaluated a user-centred guide that makes the small-claims court process easier to understand and navigate.',tags:['HCI research','User-centred design','Usability evaluation']},

@@ -6,7 +6,7 @@ import {
   useState,
 } from "react";
 import catalogueData from "./catalogue.json";
-import { getTrackAudio } from "./audioCache";
+import { getTrackAudio, UnavailableTrackError } from "./audioCache";
 import { createShuffleBags, hasPlayableAlternative, takeNextShuffledTrack } from "./shuffleQueue";
 import type { Genre, Track } from "./types";
 type PlayerState = "collapsed" | "compact" | "expanded";
@@ -85,6 +85,10 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
     if (!player || test.current || !playerVisible) return;
     const controller = new AbortController();
     let disposed = false;
+    let skipTimer: number | undefined;
+    player.pause();
+    player.removeAttribute("src");
+    player.load();
     setLoading(true);
     setError("");
     getTrackAudio(track.id, track.officialUrl, controller.signal)
@@ -95,23 +99,26 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
         player.src = objectUrl.current;
         player.volume = volume / 100;
         setLoading(false);
-        if (playing) player.play().catch(() => setPlaying(false));
+        failedTracks.current.clear();
       })
       .catch((reason: unknown) => {
         if (disposed || controller.signal.aborted) return;
         setLoading(false);
-        failedTracks.current.add(track.id);
+        if (reason instanceof UnavailableTrackError) failedTracks.current.add(track.id);
         const hasAlternative = hasPlayableAlternative(tracks, failedTracks.current, track);
-        if (hasAlternative) {
+        if (failedTracks.current.has(track.id) && hasAlternative) {
           setError("Skipping an unavailable song…");
-          window.setTimeout(() => choose(shuffledTrack(track.genre, track.id)), 250);
+          skipTimer = window.setTimeout(() => choose(shuffledTrack(track.genre, track.id)), 250);
         } else {
+          failedTracks.current.clear();
+          setPlayerVisible(false);
           setPlaying(false);
           setError(reason instanceof Error ? reason.message : "Unable to load audio.");
         }
       });
     return () => {
       disposed = true;
+      clearTimeout(skipTimer);
       controller.abort();
     };
   }, [track, playerVisible]);

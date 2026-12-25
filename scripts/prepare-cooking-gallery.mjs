@@ -1,34 +1,61 @@
-import { execFileSync } from "node:child_process";
-import { cp, mkdir, readdir, stat, writeFile } from "node:fs/promises";
-import { join } from "node:path";
+import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
+import { basename, join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+import sharp from "sharp";
 
-const source = new URL("../photos/cooking/", import.meta.url);
-const destination = new URL("../public/assets/photos/cooking/", import.meta.url);
-const manifest = new URL("../src/cooking-gallery.json", import.meta.url);
+const root = resolve(import.meta.dirname, "..");
+const source = join(root, "photos/cooking");
+const destination = join(root, "src/cooking-previews");
+const manifest = join(root, "src/cooking-gallery.json");
 
-let files;
-try {
-  files = (await readdir(source)).filter((name) => /\.(jpe?g|png|webp|heic)$/i.test(name));
-} catch {
-  console.log("No private cooking photos found; keeping the existing gallery manifest.");
-  process.exit(0);
-}
-
-await mkdir(destination, { recursive: true });
-const photos = [];
-for (const file of files) {
-  const input = join(source.pathname, file);
-  let capturedAt;
-  try {
-    const raw = execFileSync("mdls", ["-name", "kMDItemContentCreationDate", "-raw", input], { encoding: "utf8" }).trim();
-    capturedAt = new Date(raw).toISOString();
-  } catch {
-    capturedAt = (await stat(input)).birthtime.toISOString();
+async function prepareGallery() {
+  const photos = JSON.parse(await readFile(manifest, "utf8"));
+  await mkdir(destination, { recursive: true });
+  let updated = 0;
+  for (const { file } of photos) {
+    if (basename(file) !== file) throw new Error("Expected a cooking photo filename");
+    const input = join(source, file);
+    const output = join(destination, file + ".webp");
+    const [original, preview] = await Promise.all([
+      stat(input, { throwIfNoEntry: false }),
+      stat(output, { throwIfNoEntry: false }),
+    ]);
+    if (preview?.size && (!original || preview.mtimeMs >= original.mtimeMs)) continue;
+    if (!original) throw new Error("Missing cooking photo and preview for " + file);
+    // Match the square gallery tiles and respect phone camera orientation.
+    const image = await sharp(input).autoOrient()
+      .resize(640, 640, { fit: "cover", withoutEnlargement: true })
+      .webp({ quality: 82 }).toBuffer();
+    await writeFile(output, image);
+    updated++;
   }
-  await cp(input, join(destination.pathname, file));
-  photos.push({ file, capturedAt });
+  console.log(`Cooking gallery: updated ${updated} of ${photos.length} previews.`);
 }
 
-photos.sort((a, b) => b.capturedAt.localeCompare(a.capturedAt) || b.file.localeCompare(a.file));
-await writeFile(manifest, `${JSON.stringify(photos, null, 2)}\n`);
-console.log(`Prepared ${photos.length} cooking photos in reverse chronological order.`);
+export function cookingGalleryPlugin() {
+  return {
+    name: "cooking-gallery",
+    apply: "serve",
+    async configureServer(server) {
+      await prepareGallery();
+      server.watcher.add(source);
+      let pending = Promise.resolve();
+      let timer;
+      server.watcher.on("all", (event, path) => {
+        if (path !== manifest && !path.startsWith(source + "/")) return;
+        if (event !== "add" && event !== "change") return;
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          pending = pending.then(prepareGallery).catch(error => {
+            server.config.logger.error(error.message);
+          });
+        }, 150);
+      });
+      server.httpServer?.once("close", () => clearTimeout(timer));
+    },
+  };
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  await prepareGallery();
+}

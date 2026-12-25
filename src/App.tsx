@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { ChevronDown } from "lucide-react";
+import { motion } from "motion/react";
 import {
   Layout,
   PhotoCarousel,
@@ -11,6 +12,7 @@ import { BotanicalCorner } from "./Art";
 import { awards, experiences, projects } from "./data";
 import { useRouter } from "./router";
 import { VinylPlayer } from "./music/VinylPlayer";
+import photography from "./photography-gallery.json";
 import cookingPhotos from "./cooking-gallery.json";
 import drawingMedia from "./drawing-gallery.json";
 function ProjectCard({ project }: { project: (typeof projects)[number] }) {
@@ -57,36 +59,65 @@ function Home() {
     </section>
   );
 }
-const filters = [
-  "All",
-  "Co-op",
-  "On-campus",
-  "Part-time",
-  "Volunteering",
-] as const;
-function Experience() {
-  const [filter, setFilter] = useState<(typeof filters)[number]>("All"),
-    shown =
-      filter === "All"
-        ? experiences
-        : experiences.filter((e) => e.category === filter);
+const categories = ["Co-op", "On-campus", "Part-time", "Volunteering"] as const;
+const filters = ["All", ...categories] as const;
+const groups = categories.map(category => ({
+  category,
+  roles: experiences.filter(job => job.category === category),
+}));
+
+function ExperienceSection({ group, preview }: {
+  group: (typeof groups)[number];
+  preview: boolean;
+}) {
+  const [expanded, setExpanded] = useState(false);
+  const { category, roles } = group;
+  const limit = 3;
+  const id = `roles-${category.toLowerCase()}`;
+  const visible = preview && !expanded ? roles.slice(0, limit) : roles;
   return (
-    <div className="editorial experience-layout">
-      <aside className="page-aside">
-        <span className="eyebrow">MY EXPERIENCE</span>
-        <h2>
-          Work, leadership, and <em>community.</em>
-        </h2>
-        <p>
-          My experience spans technical co-ops, university roles,
-          customer-facing work, and community leadership.
-        </p>
-        <div
-          className="filter-list"
-          role="group"
-          aria-label="Filter experience"
+    <section className="role-section" aria-labelledby={id + "-title"}>
+      <h3 id={id + "-title"}>{category} <span>{roles.length}</span></h3>
+      <div className="role-list" id={id}>
+        {visible.map(job => (
+          <details className="experience-card" key={job.role + job.date}>
+            <summary>
+              <span className="role-name">{job.role}</span>
+              <span className="role-org">{job.org}</span>
+              <span className="role-date">{job.date}</span>
+              <ChevronDown size={18} aria-hidden="true" />
+            </summary>
+            <div className="experience-body">
+              <p className="experience-teaser">{job.description}</p>
+              {job.tags && <Tags items={job.tags} />}
+            </div>
+          </details>
+        ))}
+      </div>
+      {preview && roles.length > limit && (
+        <button
+          className="role-more"
+          aria-controls={id}
+          aria-expanded={expanded}
+          onClick={() => setExpanded(!expanded)}
         >
-          {filters.map((f) => (
+          {expanded ? "Show fewer" : `Show ${roles.length - limit} more`} {category.toLowerCase()} roles
+        </button>
+      )}
+    </section>
+  );
+}
+
+function Experience() {
+  const [filter, setFilter] = useState<(typeof filters)[number]>("All");
+  const shown = groups.filter(group => filter === "All" || group.category === filter);
+  return (
+    <div className="experience-layout">
+      <div className="experience-intro">
+        <h2>Work, leadership, and <em>community.</em></h2>
+        <p>Select a role to read what I did.</p>
+        <div className="filter-list" role="group" aria-label="Filter experience">
+          {filters.map(f => (
             <button
               className={filter === f ? "active" : ""}
               aria-pressed={filter === f}
@@ -97,45 +128,10 @@ function Experience() {
             </button>
           ))}
         </div>
-      </aside>
-      <section className="timeline" aria-live="polite">
-        <AnimatePresence mode="popLayout">
-          {shown.map((e) => (
-            <motion.details
-              layout
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              className={`experience-card ${e.details.length ? "" : "compact"}`}
-              key={`${e.org}-${e.role}`}
-            >
-              <summary>
-                <span className="timeline-dot" />
-                <div>
-                  <span className="eyebrow">{e.org}</span>
-                  <h3>{e.role}</h3>
-                  {e.details[0] && (
-                    <p className="experience-teaser">{e.details[0]}</p>
-                  )}
-                </div>
-                <time>{e.date}</time>
-              </summary>
-              {e.details.length > 0 && (
-                <div className="experience-body">
-                  {e.details.length > 1 && (
-                    <ul>
-                      {e.details.slice(1).map((x) => (
-                        <li key={x}>{x}</li>
-                      ))}
-                    </ul>
-                  )}
-                  {e.tags && <Tags items={e.tags} />}
-                </div>
-              )}
-            </motion.details>
-          ))}
-        </AnimatePresence>
-      </section>
+      </div>
+      {shown.map(group => (
+        <ExperienceSection key={filter + group.category} group={group} preview={filter === "All"} />
+      ))}
     </div>
   );
 }
@@ -244,8 +240,8 @@ function About() {
 }
 function Hobbies() {
   const hobbies: Array<{ symbol: string; title: string; text: string; note: string; href?: string; action?: string }> = [
-    { symbol: "✦", title: "Henna art", text: "Slow, detailed patterns and the joy of making something personal by hand.", note: "lines · florals · celebration" },
-    { symbol: "◉", title: "Photography", text: "Collecting warm light, waterfront walks, and the small details that make a day memorable.", note: "people · places · little moments" },
+    { symbol: "✦", title: "Henna art", text: "Slow, detailed patterns and the joy of making something personal by hand.", note: "lines · florals · celebration", href: "henna.html", action: "Click on this to see the designs" },
+    { symbol: "◉", title: "Photography", text: "Collecting warm light, waterfront walks, and the small details that make a day memorable.", note: "light · places · little moments", href: "photography.html", action: "View photography" },
     { symbol: "♨", title: "Cooking", text: "Trying recipes, learning as I go, and making plates worth remembering.", note: "from my kitchen", href: "cooking.html", action: "Click on this to see the photos" },
     { symbol: "✎", title: "Drawing", text: "Sketches, paintings, and creative experiments collected through the years.", note: "from my sketchbook", href: "drawings.html", action: "Click on this to see the drawings" },
   ];
@@ -272,6 +268,59 @@ function Hobbies() {
     </div>
   );
 }
+function PhotographyGallery() {
+  return (
+    <div className="cooking-page">
+      <div className="cooking-back"><ButtonLink href="hobbies.html" secondary>Back to Hobbies</ButtonLink></div>
+      <section className="hobbies-intro">
+        <span className="eyebrow">PHOTOGRAPHY</span>
+        <h2>Light through <em>the seasons.</em></h2>
+        <div className="photography-profiles">
+          <ButtonLink href="https://www.instagram.com/sahara_sowya/">@sahara_sowya</ButtonLink>
+          <ButtonLink href="https://www.instagram.com/ft_sahara.m/">@ft_sahara.m</ButtonLink>
+        </div>
+      </section>
+      <div className="cooking-gallery photography-gallery" aria-label="Photography gallery">
+        {photography.map(({ file, alt }) => (
+          <figure key={file}>
+            <img src={`assets/photography/${file}`} alt={alt} loading="lazy" decoding="async" />
+          </figure>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function HennaGallery() {
+  return (
+    <div className="cooking-page">
+      <div className="cooking-back"><ButtonLink href="hobbies.html" secondary>Back to Hobbies</ButtonLink></div>
+      <section className="hobbies-intro">
+        <span className="eyebrow">HENNA ART</span>
+        <h2>Mehendi by <em>Sahara</em></h2>
+        <ButtonLink href="https://www.instagram.com/hfx_henna_stories/">@hfx_henna_stories</ButtonLink>
+      </section>
+      <section className="henna-showcase" aria-label="Henna designs">
+        <div>
+          <img src="assets/henna/15.jpg" alt="Two hands with circular floral henna and patterned cuffs" loading="lazy" />
+          <img src="assets/henna/12.jpg" alt="A winding leafy henna design from palm to wrist" loading="lazy" />
+          <img src="assets/henna/13.jpg" alt="Delicate henna motifs on the back of a hand with a gold watch" loading="lazy" />
+          <img src="assets/henna/9.jpg" alt="Matching intricate henna covering both palms and forearms" loading="lazy" />
+        </div>
+      </section>
+    </div>
+  );
+}
+
+const cookingPreviews = import.meta.glob<string>("./cooking-previews/*.webp", {
+  eager: true,
+  import: "default",
+  query: "?url",
+});
+const cookingDate = new Intl.DateTimeFormat("en-CA", {
+  year: "numeric", month: "long", day: "numeric",
+});
+
 function CookingGallery() {
   return (
     <div className="cooking-page">
@@ -284,8 +333,15 @@ function CookingGallery() {
       <div className="cooking-gallery" id="cooking-gallery">
         {cookingPhotos.map((photo, index) => (
           <figure key={photo.file}>
-            <img src={`assets/photos/cooking/${encodeURIComponent(photo.file)}`} alt={`Cooking photo ${index + 1}`} loading="lazy" decoding="async" />
-            <figcaption><time dateTime={photo.capturedAt}>{new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "long", day: "numeric" }).format(new Date(photo.capturedAt))}</time></figcaption>
+            <img
+              src={cookingPreviews[`./cooking-previews/${photo.file}.webp`]}
+              alt={`Cooking photo ${index + 1}`}
+              loading={index < 4 ? "eager" : "lazy"}
+              decoding="async"
+            />
+            <figcaption>
+              <time dateTime={photo.capturedAt}>{cookingDate.format(new Date(photo.capturedAt))}</time>
+            </figcaption>
           </figure>
         ))}
       </div>
@@ -299,12 +355,12 @@ function DrawingGallery() {
       <section className="hobbies-intro">
         <span className="eyebrow">FROM MY SKETCHBOOK</span>
         <h2>Drawn, painted, and <em>remembered.</em></h2>
-        <p>A newest-first collection from my Drawing Highlights.</p>
+        <p>A few favourites from my sketchbooks, from tiny ink studies to colourful landscapes.</p>
       </section>
       <div className="cooking-gallery drawing-gallery" aria-label="Drawing gallery">
-        {drawingMedia.map((item, index) => (
+        {drawingMedia.map((item) => (
           <figure key={`${item.account}-${item.file}`}>
-            <img src={`assets/photos/drawings/${item.account}/${encodeURIComponent(item.file)}`} alt={`Drawing ${index + 1}`} loading="lazy" decoding="async" />
+            <img src={`assets/photos/drawings/${item.account}/${encodeURIComponent(item.file)}`} alt={item.alt} loading="lazy" decoding="async" />
             <figcaption><time dateTime={item.capturedAt}>{new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "long", day: "numeric" }).format(new Date(item.capturedAt))}</time></figcaption>
           </figure>
         ))}
@@ -329,6 +385,12 @@ export default function App() {
   } else if (page === "hobbies.html") {
     active = "Hobbies";
     content = <Hobbies />;
+  } else if (page === "photography.html") {
+    active = "Hobbies";
+    content = <PhotographyGallery />;
+  } else if (page === "henna.html") {
+    active = "Hobbies";
+    content = <HennaGallery />;
   } else if (page === "cooking.html") {
     active = "Hobbies";
     content = <CookingGallery />;

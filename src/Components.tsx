@@ -8,6 +8,8 @@ import {
   GraduationCap,
   Award,
   Languages,
+  MoonStar,
+  Sun,
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { BotanicalCorner, Butterflies } from "./Art";
@@ -45,6 +47,14 @@ export function SocialLinks() {
           <img src={`assets/icons/${name}.svg`} alt="" />
         </a>
       ))}
+      <button
+        className="theme-toggle"
+        type="button"
+        onClick={() => window.dispatchEvent(new Event("toggle-theme"))}
+      >
+        <span className="night-option"><MoonStar size={17} aria-hidden="true" /><span>Switch to night mode</span></span>
+        <span className="day-option"><Sun size={18} aria-hidden="true" /><span>Switch to day mode</span></span>
+      </button>
     </div>
   );
 }

@@ -35,27 +35,36 @@ async function extract(request: IncomingMessage, response: ServerResponse) {
       "-codec:a", "libmp3lame", "-q:a", "2", "-f", "mp3", "pipe:1",
     ], { stdio: ["pipe", "pipe", "pipe"] });
 
-    let diagnostic = "";
-    downloader.stderr.on("data", (chunk) => { diagnostic += chunk.toString(); });
-    converter.stderr.on("data", (chunk) => { diagnostic += chunk.toString(); });
-    downloader.stdout.pipe(converter.stdin);
-    response.writeHead(200, {
-      "Content-Type": "audio/mpeg",
-      "Cache-Control": "no-store",
-      "X-Content-Type-Options": "nosniff",
-    });
-    converter.stdout.pipe(response);
-
     const stop = () => {
       downloader.kill("SIGTERM");
       converter.kill("SIGTERM");
     };
-    request.on("aborted", stop);
-    converter.on("error", () => response.destroy());
-    downloader.on("error", () => response.destroy());
-    converter.on("close", (code) => {
-      request.off("aborted", stop);
-      if (code && !response.writableEnded) response.destroy(new Error(diagnostic || "Audio conversion failed."));
+    const unavailable = () => {
+      stop();
+      if (!response.headersSent) response.writeHead(503).end("Audio tools unavailable.");
+      else response.destroy();
+    };
+    response.once("close", stop);
+    downloader.once("error", unavailable);
+    converter.once("error", unavailable);
+    downloader.stderr.resume();
+    converter.stderr.resume();
+    converter.stdin.on("error", stop);
+    downloader.stdout.pipe(converter.stdin);
+
+    // Wait for actual MP3 data before reporting a successful response.
+    converter.stdout.once("readable", () => {
+      if (response.destroyed || response.writableEnded) return;
+      if (!converter.stdout.readableLength) {
+        response.writeHead(502).end("This track is unavailable.");
+        return;
+      }
+      response.writeHead(200, {
+        "Content-Type": "audio/mpeg",
+        "Cache-Control": "no-store",
+        "X-Content-Type-Options": "nosniff",
+      });
+      converter.stdout.pipe(response);
     });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Invalid request.";
@@ -65,7 +74,7 @@ async function extract(request: IncomingMessage, response: ServerResponse) {
 
 export function audioExtractionPlugin(): Plugin {
   const middleware = (request: IncomingMessage, response: ServerResponse, next: () => void) => {
-    if (request.url?.split("?")[0] !== "/api/audio/extract") return next();
+    if (!["/api/audio/extract", "/api/audio/extract.php"].includes(request.url?.split("?")[0] ?? "")) return next();
     void extract(request, response);
   };
   return {
